@@ -242,5 +242,102 @@
     ],
     "caution_point": "交付申請の総額が予算額に達した場合は交付申請が打ち切られるため、要件を満たしても補助金が交付されない場合があります。",
     "cta_category": "it_tool"
+  },
+  "a0WJ20000087jeOMAQ": {
+    "id": "a0WJ20000087jeOMAQ",
+    "official_title": "令和６年度こどもDX推進に向けた医療機関等におけるマイナンバーカード利活用推進事業補助金",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ20000087jeOMAQ",
+    "subsidy_max_limit": 141000,
+    "subsidy_rate": "1/4",
+    "target_area": "東京都",
+    "industry": "医療、福祉",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-03-31T14:59Z",
+    "plain_title": "東京都の医療機関向けマイナンバーカード利活用補助金",
+    "one_liner": "東京都内の医療機関や薬局がマイナンバーカードの受給者証利用に向けたシステム改修を行う際、最大14万円まで費用の一部が補助されます。",
+    "eligible_targets": [
+      "東京都内の病院、診療所、薬局",
+      "医療、福祉分野の事業者",
+      "従業員数の制約はありません"
+    ],
+    "eligible_expenses": [
+      "PMH接続に必要なシステム改修等に係る費用"
+    ],
+    "caution_point": "病院と診療所・薬局で補助額の上限が異なるため、事前に詳細な交付要綱や上限額を確認する必要があります。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDZ2OMAX": {
+    "id": "a0WJ200000CDZ2OMAX",
+    "official_title": "令和8年度　建築GX・DX推進事業",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDZ2OMAX",
+    "subsidy_max_limit": 0,
+    "subsidy_rate": "要確認",
+    "target_area": "全国",
+    "industry": "建設業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2026-12-31T14:59Z",
+    "plain_title": "建築物のCO2削減とDX化を応援する補助金",
+    "one_liner": "建築BIMデータの作成やCO2評価実施にかかる費用に補助金が使えます。",
+    "eligible_targets": [
+      "建設業を営む事業者",
+      "複数の事業者が連携して建築BIMデータの作成等を行う事業者",
+      "建築物のLCCO₂評価を行う設計事務所・建設会社・発注者"
+    ],
+    "eligible_expenses": [
+      "建築BIMデータの作成等を行う場合の設計費",
+      "建築BIMデータの作成等を行う場合の建設工事費",
+      "建築物のLCCO₂評価を行う場合の評価実施費用"
+    ],
+    "caution_point": "具体的な補助上限額や詳細な要件については、公式ホームページの募集要領をご確認ください。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDbHxMAL": {
+    "id": "a0WJ200000CDbHxMAL",
+    "official_title": "【令和８年度】医療機関等におけるマイナンバーカード利活用推進事業補助金",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDbHxMAL",
+    "subsidy_max_limit": 141000,
+    "subsidy_rate": "1/4",
+    "target_area": "東京都",
+    "industry": "医療、福祉",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-03-31T14:59Z",
+    "plain_title": "医療機関のマイナンバーカード利活用システム改修費補助",
+    "one_liner": "東京都内の病院・診療所・薬局を対象に、PMH接続に必要なシステム改修費などの一部を最大14万円まで補助します。",
+    "eligible_targets": [
+      "東京都内の病院、診療所、薬局",
+      "マイナンバーカードを公費負担医療等の受給者証として利用可能とするための改修を行う事業者",
+      "従業員数の制約はありません"
+    ],
+    "eligible_expenses": [
+      "PMH接続に必要なシステム改修に係る費用",
+      "その他交付要綱に定める事業実施に必要な費用"
+    ],
+    "caution_point": "予算の範囲内で実施されるため、予算上限に到達した場合は申請期限より前に終了する可能性があります。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDbpCMAT": {
+    "id": "a0WJ200000CDbpCMAT",
+    "official_title": "【久留米市】久留米市小規模事業者デジタル化支援補助金（令和８年度）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDbpCMAT",
+    "subsidy_max_limit": 200000,
+    "subsidy_rate": "1/2",
+    "target_area": "福岡県",
+    "industry": "漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+    "employees": "20名以下",
+    "acceptance_end_datetime": "2026-12-28T08:15Z",
+    "plain_title": "久留米市の小規模事業者向け！最大20万円のデジタル化支援補助金",
+    "one_liner": "久留米市内の小規模事業者が取り組む、業務効率化のためのソフトウェア導入や機器購入に最大20万円（補助率1/2）が使えます。",
+    "eligible_targets": [
+      "久留米市内に事業所を有する小規模事業者（従業員数などの要件あり）",
+      "市税を滞納していない方",
+      "久留米市中小企業DX促進診断事業を利用している方"
+    ],
+    "eligible_expenses": [
+      "ソフトウェア購入費やクラウド利用料",
+      "PCやタブレット、POSレジなどの機器購入費（ソフトウェア導入とセットの場合）",
+      "システム開発やデータ分析などの委託費、ウェブサイト関連費"
+    ],
+    "caution_point": "事前に久留米市中小企業DX促進診断事業によるアドバイザーの提案を受ける必要があります。",
+    "cta_category": "it_tool"
   }
 }
