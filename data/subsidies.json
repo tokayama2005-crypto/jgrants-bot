@@ -1,1 +1,124 @@
-{}
+{
+  "a0WJ200000CDX1KMAX": {
+    "id": "a0WJ200000CDX1KMAX",
+    "official_title": "中小企業人材確保のための奨学金返還支援事業【令和８年度企業登録】",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDX1KMAX",
+    "subsidy_max_limit": 0,
+    "subsidy_rate": "要確認",
+    "target_area": "東京都",
+    "industry": "建設業 / 製造業 / 情報通信業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2026-12-17T08:00Z",
+    "plain_title": "東京都の若手技術者の奨学金返還支援（企業登録）",
+    "one_liner": "東京都内の建設・IT・製造業が若手技術者を採用し奨学金を返還する場合、費用の一部が助成されます。",
+    "eligible_targets": [
+      "本社または主たる事業所が東京都内にある中小企業等",
+      "建設業、情報サービス業・インターネット付随サービス業、製造業のいずれかで事業を営む事業者",
+      "「研究・技術の職業」で大学生等の採用を希望する事業者"
+    ],
+    "eligible_expenses": [
+      "奨学金返還支援のための企業負担金（年5万円〜37.5万円等から選択）"
+    ],
+    "caution_point": "登録申込後に企業負担金額の選択を変更することはできません。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDY1QMAX": {
+    "id": "a0WJ200000CDY1QMAX",
+    "official_title": "【長野県茅野市】ＩＴ関連企業誘致奨励金",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDY1QMAX",
+    "subsidy_max_limit": 500000,
+    "subsidy_rate": "要確認",
+    "target_area": "長野県",
+    "industry": "情報通信業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-03-31T14:59Z",
+    "plain_title": "茅野市へ進出するIT企業へ最大50万円を支給",
+    "one_liner": "長野県外に本社を置く法人企業が茅野市内で新しく事業所を開設・操業した場合、最大50万円の奨励金が受給できます。",
+    "eligible_targets": [
+      "長野県外に本社を置くIT関連の法人企業（個人事業主は対象外）",
+      "茅野市内の民間所有の空き事務所等を利用して事業所を開設した企業",
+      "事務所開設から6ヶ月以上経過し、3年以上継続して事業を行う計画がある企業"
+    ],
+    "eligible_expenses": [
+      "事業所内に設置する各種機器の導入費用",
+      "市内で事業所を開設・運営するための関連費用",
+      "その他操業に必要な設備・準備費用"
+    ],
+    "caution_point": "予算枠に達すると受付が終了するため、条件を満たした段階で事前に市役所へお問い合わせください。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDYBxMAP": {
+    "id": "a0WJ200000CDYBxMAP",
+    "official_title": "INPIT事業再編計画支援事業補助金（令和８年度）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYBxMAP",
+    "subsidy_max_limit": 6500000,
+    "subsidy_rate": "1/3以内",
+    "target_area": "全国",
+    "industry": "漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+    "employees": "901名以上",
+    "acceptance_end_datetime": "2026-12-18T08:00Z",
+    "plain_title": "中堅企業向け：事業再編の知財調査費用を最大650万円補助",
+    "one_liner": "事業再編計画の認定を受けた従業員901名以上の中堅企業を対象に、工業所有権の保護や利用に必要な調査等の経費を最大650万円（補助率1/3以内）まで支援します。",
+    "eligible_targets": [
+      "従業員数901名以上の中堅企業者",
+      "産業競争力強化法に基づく事業再編計画の認定を受けた事業者",
+      "全業種（農業から医療・福祉まで幅広く対象）"
+    ],
+    "eligible_expenses": [
+      "工業所有権の保護を図るために必要な検討に要する調査事業の経費",
+      "工業所有権の利用を図るために必要な検討に要する調査事業の経費",
+      "その他認定事業再編計画に基づく取組に必要な経費"
+    ],
+    "caution_point": "産業競争力強化法に基づく事業再編計画の認定を受けていることが必須条件となります。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDXmVMAX": {
+    "id": "a0WJ200000CDXmVMAX",
+    "official_title": "【令和８年度】INPIT外国出願補助金（中間手続補助）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXmVMAX",
+    "subsidy_max_limit": 500000,
+    "subsidy_rate": "1/2",
+    "target_area": "全国",
+    "industry": "漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+    "employees": "300名以下",
+    "acceptance_end_datetime": "2026-12-14T08:00Z",
+    "plain_title": "海外での特許や商標の取得費用を最大50万円補助",
+    "one_liner": "海外での権利化にかかる経費の2分の1、最大50万円が補助されます。",
+    "eligible_targets": [
+      "中小企業者",
+      "試験研究機関等",
+      "従業員数300名以下の事業者"
+    ],
+    "eligible_expenses": [
+      "外国における発明の権利化に要する経費",
+      "外国における実用新案考案・意匠・商標の権利化に要する経費"
+    ],
+    "caution_point": "詳細は交付要領等の確認が必要となります。",
+    "cta_category": "it_tool"
+  },
+  "a0WfQ000003xRGzUAM": {
+    "id": "a0WfQ000003xRGzUAM",
+    "official_title": "【令和９年度・第１回】INPIT外国出願補助金",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003xRGzUAM",
+    "subsidy_max_limit": 3000000,
+    "subsidy_rate": "1/2",
+    "target_area": "全国",
+    "industry": "漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+    "employees": "300名以下",
+    "acceptance_end_datetime": "2026-12-21T08:00Z",
+    "plain_title": "外国での特許や商標の取得費用を最大300万円まで支援",
+    "one_liner": "外国での権利化にかかる経費の半分、最大300万円が補助されます。",
+    "eligible_targets": [
+      "中小企業者",
+      "試験研究機関等",
+      "従業員数300名以下などの条件を満たす事業者"
+    ],
+    "eligible_expenses": [
+      "外国における発明の権利化に要する経費",
+      "外国における意匠や商標の権利化に要する経費",
+      "外国における実用新案考案の権利化に要する経費"
+    ],
+    "caution_point": "本補助金は1社につき1申請のみのため、複数の案件を希望する場合はまとめて申請する必要があります。",
+    "cta_category": "card"
+  }
+}

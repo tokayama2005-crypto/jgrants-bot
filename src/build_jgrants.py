@@ -31,7 +31,7 @@ TARGET_AREA = os.getenv("JGRANTS_AREA", "").strip()             # 例: "福岡�
 INDUSTRY = os.getenv("JGRANTS_INDUSTRY", "").strip()            # 例: "情報通信業"（空なら指定なし）
 EMPLOYEES = os.getenv("JGRANTS_EMPLOYEES", "").strip()          # 例: "20名以下"（空なら指定なし）
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 MAX_NEW_PER_RUN = int(os.getenv("MAX_NEW_PER_RUN", "5"))        # 無料枠保護のため1回のAI処理上限を設定
 SITE_BASE_URL = os.getenv("SITE_BASE_URL", "https://example.pages.dev").rstrip("/")
 SITE_TITLE = os.getenv("SITE_TITLE", "IT・小規模事業者向け 補助金かみ砕き速報")
