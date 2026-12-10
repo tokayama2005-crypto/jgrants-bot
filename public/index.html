@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT・小規模事業者向け 補助金かみ砕き速報</title>
+  <meta name="description" content="現在募集中の補助金をJグランツ公式データから毎日自動更新。上限額・対象条件・締切を分かりやすく要約しています。" />
+  <meta property="og:title" content="IT・小規模事業者向け 補助金かみ砕き速報" />
+  <meta property="og:description" content="現在募集中の補助金を上限額・対象条件・締切つきで自動要約。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --accent: #1d4ed8; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    header { margin-bottom: 1.5rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 1.6rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .search-bar { margin: 1.2rem 0 1.5rem; display: flex; gap: 0.5rem; }
+    .search-bar input { width: 100%; padding: 0.65rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: #fff; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.3rem; margin-bottom: 1rem; transition: border-color 0.15s; }
+    .card:hover { border-color: #93c5fd; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.8rem; margin-bottom: 0.55rem; }
+    .badge { background: #eff6ff; color: var(--accent); padding: 0.18rem 0.65rem; border-radius: 999px; font-weight: 600; }
+    .badge.urgent { background: #fef2f2; color: #b91c1c; }
+    h2 { margin: 0.2rem 0 0.45rem; font-size: 1.15rem; }
+    h2 a { color: var(--text); text-decoration: none; }
+    h2 a:hover { color: var(--accent); text-decoration: underline; }
+    .oneliner { margin: 0 0 0.6rem; color: #334155; font-size: 0.95rem; }
+    .meta { font-size: 0.82rem; color: var(--muted); }
+    footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>IT・小規模事業者向け 補助金かみ砕き速報</h1>
+      <p class="sub">対象: 「IT / DX」 / 地域: 全国 / 募集中: <span id="count">0</span>件（更新: 2026-12-10 22:06 JST）</p>
+    </header>
+
+    <div class="search-bar">
+      <input id="filterInput" type="search" placeholder="キーワード・都道府県・業種で絞り込み..." aria-label="補助金を絞り込む" />
+    </div>
+
+    <main id="list">
+      
+      <p>現在条件に一致する募集中の補助金はありません。</p>
+      
+    </main>
+
+    <footer>
+      <p>出典: デジタル庁「Jグランツポータル（https://www.jgrants-portal.go.jp）」公開APIをもとにAIで要約しています。申請前に必ず公式の公募要領をご確認ください。</p>
+    </footer>
+  </div>
+
+  <script>
+    const input = document.getElementById("filterInput");
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const countEl = document.getElementById("count");
+    input?.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      for (const c of cards) {
+        const hit = !q || (c.dataset.search || "").includes(q);
+        c.style.display = hit ? "" : "none";
+        if (hit) visible++;
+      }
+      if (countEl) countEl.textContent = String(visible);
+    });
+  </script>
+</body>
+</html>

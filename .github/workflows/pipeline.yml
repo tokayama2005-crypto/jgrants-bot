@@ -1,0 +1,43 @@
+name: J-Grants Auto Pipeline
+
+on:
+  schedule:
+    - cron: "0 22,10 * * *" # JST 07:00 / 19:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch J-Grants, summarize with Gemini, and generate static site
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          AFF_URL_ACCOUNTING: ${{ secrets.AFF_URL_ACCOUNTING }}
+          AFF_URL_IT_TOOL: ${{ secrets.AFF_URL_IT_TOOL }}
+          AFF_URL_CARD: ${{ secrets.AFF_URL_CARD }}
+          JGRANTS_KEYWORDS: ${{ vars.JGRANTS_KEYWORDS || 'IT,DX' }}
+          JGRANTS_AREA: ${{ vars.JGRANTS_AREA || '' }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://example.pages.dev' }}
+          SITE_TITLE: ${{ vars.SITE_TITLE || 'IT・小規模事業者向け 補助金かみ砕き速報' }}
+          MAX_NEW_PER_RUN: ${{ vars.MAX_NEW_PER_RUN || '5' }}
+        run: python src/build_jgrants.py
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ public/
+          git diff --staged --quiet || (git commit -m "chore: auto-update J-Grants subsidies" && git push)
