@@ -31,6 +31,21 @@
     footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
     .pr-note { display: inline-block; font-size: 0.78rem; color: var(--muted); background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 0.15rem 0.55rem; margin-bottom: 0.6rem; }
     footer a { color: var(--accent); }
+    .pr-note { display: inline-block; font-size: 0.78rem; color: var(--muted); background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 0.15rem 0.55rem; margin-bottom: 0.6rem; }
+    .aff-section { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--border); }
+    .aff-section h2 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+    .aff-section .aff-lead { font-size: 0.86rem; color: var(--muted); margin: 0 0 1.2rem; }
+    .aff-group { margin-bottom: 1.8rem; }
+    .aff-group h3 { font-size: 0.98rem; margin: 0 0 0.8rem; border-left: 4px solid #15803d; padding-left: 0.55rem; }
+    .aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
+    .aff-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.45rem; }
+    .aff-card.wide { grid-column: 1 / -1; }
+    .aff-card-title { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .aff-card-caption { font-size: 0.8rem; color: var(--muted); margin: 0; }
+    .aff-banner { margin-top: 0.2rem; line-height: 0; max-width: 100%; }
+    .aff-banner a { display: inline-block; background: transparent; padding: 0; max-width: 100%; }
+    .aff-banner img:not([width="1"]) { max-width: 100%; height: auto; border-radius: 6px; }
+    footer a { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -63,6 +78,27 @@
       <p>現在条件に一致する募集中の補助金はありません。</p>
       {% endfor %}
     </main>
+
+    {% if affiliate_groups %}
+    <section class="aff-section" aria-label="おすすめ事業者向け支援サービス">
+      <h2>補助金申請・事業立ち上げの定番ツール（PR）</h2>
+      <p class="aff-lead">補助金の申請準備・立替資金の確保・IT導入とあわせて活用されている事業者向けサービスです。</p>
+      {% for group in affiliate_groups %}
+      <div class="aff-group">
+        <h3>{{ group.title }}</h3>
+        <div class="aff-grid">
+          {% for ad in group['items'] %}
+          <div class="aff-card{% if ad.wide %} wide{% endif %}">
+            <div class="aff-card-title">{{ ad.title }}</div>
+            <p class="aff-card-caption">{{ ad.caption }}</p>
+            <div class="aff-banner">{{ ad.html | safe }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
 
     <footer>
       <p>出典: デジタル庁「Jグランツポータル（https://www.jgrants-portal.go.jp）」公開APIをもとにAIで要約しています。申請前に必ず公式の公募要領をご確認ください。</p>

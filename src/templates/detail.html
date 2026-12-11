@@ -33,6 +33,18 @@
     .cta-html a { display: inline-block; background: #15803d; color: #fff; padding: 0.65rem 1.2rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
     .cta-html a:hover { background: #166534; }
     footer a { color: #1d4ed8; }
+    .pr-note { font-size: 0.78rem; color: var(--muted); margin: 0 0 0.7rem; }
+    .cta-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 0.85rem; }
+    .cta-banner-card { background: #ffffff; border: 1px solid #bbf7d0; border-radius: 8px; padding: 0.85rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.4rem; }
+    .cta-banner-card.wide { grid-column: 1 / -1; }
+    .cta-banner-title { font-weight: 700; font-size: 0.88rem; color: #0f172a; }
+    .cta-banner-caption { font-size: 0.78rem; color: #475569; margin: 0; }
+    .cta-banner-media { margin-top: 0.2rem; line-height: 0; max-width: 100%; }
+    .cta-banner-media a { display: inline-block; background: transparent !important; padding: 0 !important; max-width: 100%; }
+    .cta-banner-media img:not([width="1"]) { max-width: 100%; height: auto; border-radius: 6px; }
+    .cta-html-raw { margin-top: 0.6rem; }
+    .cta-html-raw img:not([width="1"]) { max-width: 100%; height: auto; border-radius: 6px; }
+    footer a { color: #1d4ed8; }
   </style>
 </head>
 <body>
@@ -68,7 +80,17 @@
       <aside class="cta-box">
         <p>{{ item.cta.heading }}</p>
         {% if item.cta.html %}
-        <div class="cta-html">{{ item.cta.html | safe }}</div>
+        <div class="cta-html-raw">{{ item.cta.html | safe }}</div>
+        {% elif item.cta.banners %}
+        <div class="cta-banners">
+          {% for ad in item.cta.banners %}
+          <div class="cta-banner-card{% if ad.wide %} wide{% endif %}">
+            <div class="cta-banner-title">{{ ad.title }}</div>
+            <p class="cta-banner-caption">{{ ad.caption }}</p>
+            <div class="cta-banner-media">{{ ad.html | safe }}</div>
+          </div>
+          {% endfor %}
+        </div>
         {% else %}
         <a class="btn" href="{{ item.cta.url }}" target="_blank" rel="nofollow sponsored">{{ item.cta.label }}</a>
         {% endif %}

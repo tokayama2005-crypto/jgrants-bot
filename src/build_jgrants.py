@@ -55,38 +55,130 @@ class SubsidyDigest(BaseModel):
     )
 
 
-# --- ASPアフィリエイト枠（広告HTMLタグを改変せずそのまま貼付可能） ---
-def build_cta_item(heading: str, label: str, html_env: str, url_env: str) -> dict:
+# --- ASPアフィリエイト枠（もしもアフィリエイト広告HTML無改変組み込み） ---
+MOSHIMO_ADS = {
+    "yayoi_series": {
+        "title": "弥生シリーズ（青色申告・弥生会計Next・Misoca・給与Next）",
+        "caption": "補助金申請に必要な決算書・帳簿・請求書づくりをクラウドで効率化",
+        "wide": False,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975314&p_id=914&pc_id=1138&pl_id=32451" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/0275/000000032451.png" width="300" height="300" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975314&p_id=914&pc_id=1138&pl_id=32451" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "venture_tax": {
+        "title": "ベンチャーライフ｜法人の税務申告・税理士紹介",
+        "caption": "法人決算や補助金・融資に強い税理士を無料で相談・紹介",
+        "wide": False,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975319&p_id=1348&pc_id=2262&pl_id=20450" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/0559/000000020450.jpg" width="336" height="280" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975319&p_id=1348&pc_id=2262&pl_id=20450" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "yayoi_navi": {
+        "title": "弥生株式会社｜起業・開業ナビ",
+        "caption": "個人開業・法人設立の手続きや補助金準備をまとめてサポート",
+        "wide": False,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975313&p_id=5148&pc_id=13952&pl_id=96582" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/0275/000000096582.jpg" width="300" height="300" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975313&p_id=5148&pc_id=13952&pl_id=96582" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "sogyo0": {
+        "title": "『0円創業くん』法人設立支援",
+        "caption": "起業・法人化の初期コストを抑えてスムーズに設立",
+        "wide": False,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975321&p_id=5879&pc_id=16327&pl_id=89689" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/3400/000000089689.png" width="300" height="250" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975321&p_id=5879&pc_id=16327&pl_id=89689" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "labol": {
+        "title": "ラボル｜フリーランス・事業者向け請求書買取",
+        "caption": "補助金は「後払い（精算払）」が基本。立替資金・つなぎ資金の確保に",
+        "wide": True,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975318&p_id=3964&pc_id=9924&pl_id=55797" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/3486/000000055797.png" width="728" height="90" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975318&p_id=3964&pc_id=9924&pl_id=55797" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "conoha_wing": {
+        "title": "ConoHa WING（国内最速・初期費用無料レンタルサーバー）",
+        "caption": "ホームページ制作・ECサイト立ち上げの定番サーバー環境",
+        "wide": True,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975341&p_id=2312&pc_id=4967&pl_id=80063" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/1762/000000080063.png" width="468" height="60" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975341&p_id=2312&pc_id=4967&pl_id=80063" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "shin_server": {
+        "title": "シンレンタルサーバー（新世代高速サーバー）",
+        "caption": "DX・Web集客基盤を低コスト＆高スペックで運用",
+        "wide": False,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975336&p_id=4942&pc_id=13183&pl_id=65512" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/4520/000000065512.gif" width="336" height="280" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975336&p_id=4942&pc_id=13183&pl_id=65512" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "conoha_vps": {
+        "title": "ConoHa VPS / ConoHa for Windows Server",
+        "caption": "社内システム・業務アプリ・リモート環境の構築に",
+        "wide": False,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975340&p_id=2540&pc_id=5631&pl_id=61325" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/1762/000000061325.png" width="250" height="250" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975340&p_id=2540&pc_id=5631&pl_id=61325" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "mirai_server": {
+        "title": "ミライサーバー（Windows専用レンタルサーバー）",
+        "caption": "Windows業務ソフトやテレワーク環境のクラウド化に",
+        "wide": False,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975338&p_id=4499&pc_id=11726&pl_id=60627" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/0437/000000060627.png" width="336" height="280" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975338&p_id=4499&pc_id=11726&pl_id=60627" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+    "winserver": {
+        "title": "Winserver（Windows Server専門ホスティング）",
+        "caption": "中小企業の基幹システム・リモートデスクトップ導入に",
+        "wide": False,
+        "html": '<a href="//af.moshimo.com/af/c/click?a_id=5975339&p_id=1293&pc_id=2114&pl_id=81402" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/0437/000000081402.png" width="300" height="250" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5975339&p_id=1293&pc_id=2114&pl_id=81402" width="1" height="1" style="border:none;" loading="lazy">',
+    },
+}
+
+INDEX_AFFILIATE_GROUPS = [
+    {
+        "title": "経理・税務・創業・資金繰りサポート（PR）",
+        "items": [
+            MOSHIMO_ADS["labol"],
+            MOSHIMO_ADS["yayoi_series"],
+            MOSHIMO_ADS["venture_tax"],
+            MOSHIMO_ADS["yayoi_navi"],
+            MOSHIMO_ADS["sogyo0"],
+        ],
+    },
+    {
+        "title": "IT導入・ホームページ・サーバー環境構築（PR）",
+        "items": [
+            MOSHIMO_ADS["conoha_wing"],
+            MOSHIMO_ADS["shin_server"],
+            MOSHIMO_ADS["conoha_vps"],
+            MOSHIMO_ADS["mirai_server"],
+            MOSHIMO_ADS["winserver"],
+        ],
+    },
+]
+
+
+def build_cta_item(heading: str, label: str, html_env: str, url_env: str, default_ad_keys: list[str]) -> dict:
     raw_html = os.getenv(html_env, "").strip()
     raw_url = os.getenv(url_env, "").strip()
     is_valid_url = bool(raw_url) and ("example.com" not in raw_url)
+    banners = [MOSHIMO_ADS[k] for k in default_ad_keys if k in MOSHIMO_ADS]
     return {
         "heading": heading,
         "label": label,
         "html": raw_html,
         "url": raw_url if is_valid_url else "",
-        "enabled": bool(raw_html) or is_valid_url,
+        "banners": banners,
+        "enabled": bool(raw_html) or is_valid_url or bool(banners),
     }
 
 
 CTA_MAP = {
     "accounting": build_cta_item(
-        "補助金申請に必須の決算書・事業計画づくりを効率化",
-        "クラウド会計ソフトを無料でお試し",
+        "補助金申請に必須の決算書・税務・会計準備を効率化（PR）",
+        "クラウド会計・税理士相談をチェック",
         "AFF_HTML_ACCOUNTING",
         "AFF_URL_ACCOUNTING",
+        ["yayoi_series", "venture_tax"],
     ),
     "it_tool": build_cta_item(
-        "IT導入・ホームページ制作の相見積もりを取る",
-        "補助金対応の制作・IT導入パートナーを比較",
+        "IT導入・Webサイト・サーバー環境を低コストで構築（PR）",
+        "おすすめサーバー・IT環境をチェック",
         "AFF_HTML_IT_TOOL",
         "AFF_URL_IT_TOOL",
+        ["conoha_wing", "shin_server", "conoha_vps"],
     ),
     "card": build_cta_item(
-        "補助金は「後払い（精算払）」が基本。立替資金の確保に",
-        "年会費無料の法人クレジットカードを比較",
+        "補助金は「後払い（精算払）」が基本。立替資金・創業コスト対策に（PR）",
+        "資金繰り・創業支援サービスをチェック",
         "AFF_HTML_CARD",
         "AFF_URL_CARD",
+        ["labol", "sogyo0"],
     ),
 }
 
@@ -274,6 +366,7 @@ def render_site(records: dict[str, dict]) -> None:
 
     # 一覧ページ
     index_html = env.get_template("index.html").render(
+        affiliate_groups=INDEX_AFFILIATE_GROUPS,
         site_title=SITE_TITLE,
         site_base_url=SITE_BASE_URL,
         updated_at=updated_label,
