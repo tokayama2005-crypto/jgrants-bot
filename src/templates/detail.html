@@ -12,9 +12,14 @@
   <meta property="og:site_name" content="{{ site_title }}" />
   <meta property="og:title" content="{{ item.plain_title }} | {{ site_title }}" />
   <meta property="og:description" content="{{ item.one_liner }}" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ item.plain_title }}" />
   <meta name="twitter:description" content="{{ item.one_liner }}" />
+  {% if item.id %}<meta property="og:url" content="{{ site_base_url }}/subsidies/{{ item.id }}.html" />{% endif %}
+  <meta property="og:image" content="{{ site_base_url }}/ogp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="{{ site_base_url }}/ogp.jpg" />
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #475569; }
     * { box-sizing: border-box; }

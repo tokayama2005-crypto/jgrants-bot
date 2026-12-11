@@ -42,6 +42,7 @@ jobs:
         env:
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
           MAX_X_NOTIFY_PER_RUN: ${{ vars.MAX_X_NOTIFY_PER_RUN }}
+          MAX_URGENT_ALERTS_PER_RUN: ${{ vars.MAX_URGENT_ALERTS_PER_RUN }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python src/notify_x_discord.py
 
