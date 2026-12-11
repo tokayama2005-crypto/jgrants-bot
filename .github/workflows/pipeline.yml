@@ -28,6 +28,9 @@ jobs:
           AFF_URL_ACCOUNTING: ${{ secrets.AFF_URL_ACCOUNTING }}
           AFF_URL_IT_TOOL: ${{ secrets.AFF_URL_IT_TOOL }}
           AFF_URL_CARD: ${{ secrets.AFF_URL_CARD }}
+          AFF_HTML_ACCOUNTING: ${{ secrets.AFF_HTML_ACCOUNTING }}
+          AFF_HTML_IT_TOOL: ${{ secrets.AFF_HTML_IT_TOOL }}
+          AFF_HTML_CARD: ${{ secrets.AFF_HTML_CARD }}
           JGRANTS_KEYWORDS: ${{ vars.JGRANTS_KEYWORDS || 'IT,DX' }}
           JGRANTS_AREA: ${{ vars.JGRANTS_AREA || '' }}
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://example.pages.dev' }}

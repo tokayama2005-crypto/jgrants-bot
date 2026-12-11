@@ -55,23 +55,39 @@ class SubsidyDigest(BaseModel):
     )
 
 
-# --- ASPアフィリエイト枠（審査通過後に .env / GitHub Secrets で差し替え） ---
+# --- ASPアフィリエイト枠（広告HTMLタグを改変せずそのまま貼付可能） ---
+def build_cta_item(heading: str, label: str, html_env: str, url_env: str) -> dict:
+    raw_html = os.getenv(html_env, "").strip()
+    raw_url = os.getenv(url_env, "").strip()
+    is_valid_url = bool(raw_url) and ("example.com" not in raw_url)
+    return {
+        "heading": heading,
+        "label": label,
+        "html": raw_html,
+        "url": raw_url if is_valid_url else "",
+        "enabled": bool(raw_html) or is_valid_url,
+    }
+
+
 CTA_MAP = {
-    "accounting": {
-        "heading": "補助金申請に必須の決算書・事業計画づくりを効率化",
-        "label": "クラウド会計ソフトを無料でお試し",
-        "url": os.getenv("AFF_URL_ACCOUNTING", "https://example.com/aff/accounting"),
-    },
-    "it_tool": {
-        "heading": "IT導入・ホームページ制作の相見積もりを取る",
-        "label": "補助金対応の制作・IT導入パートナーを比較",
-        "url": os.getenv("AFF_URL_IT_TOOL", "https://example.com/aff/it-tool"),
-    },
-    "card": {
-        "heading": "補助金は「後払い（精算払）」が基本。立替資金の確保に",
-        "label": "年会費無料の法人クレジットカードを比較",
-        "url": os.getenv("AFF_URL_CARD", "https://example.com/aff/card"),
-    },
+    "accounting": build_cta_item(
+        "補助金申請に必須の決算書・事業計画づくりを効率化",
+        "クラウド会計ソフトを無料でお試し",
+        "AFF_HTML_ACCOUNTING",
+        "AFF_URL_ACCOUNTING",
+    ),
+    "it_tool": build_cta_item(
+        "IT導入・ホームページ制作の相見積もりを取る",
+        "補助金対応の制作・IT導入パートナーを比較",
+        "AFF_HTML_IT_TOOL",
+        "AFF_URL_IT_TOOL",
+    ),
+    "card": build_cta_item(
+        "補助金は「後払い（精算払）」が基本。立替資金の確保に",
+        "年会費無料の法人クレジットカードを比較",
+        "AFF_HTML_CARD",
+        "AFF_URL_CARD",
+    ),
 }
 
 
@@ -281,6 +297,16 @@ def render_site(records: dict[str, dict]) -> None:
         )
         (detail_dir / f"{sid}.html").write_text(page_html, encoding="utf-8")
         sitemap_urls.append(f"{SITE_BASE_URL}/subsidies/{sid}.html")
+
+    # プライバシーポリシー・免責事項ページ
+    if (TEMPLATE_DIR / "privacy.html").exists():
+        privacy_html = env.get_template("privacy.html").render(
+            site_title=SITE_TITLE,
+            site_base_url=SITE_BASE_URL,
+            updated_at=updated_label,
+        )
+        (PUBLIC_DIR / "privacy.html").write_text(privacy_html, encoding="utf-8")
+        sitemap_urls.append(f"{SITE_BASE_URL}/privacy.html")
 
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
