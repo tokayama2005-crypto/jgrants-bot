@@ -38,6 +38,16 @@ jobs:
           MAX_NEW_PER_RUN: ${{ vars.MAX_NEW_PER_RUN || '5' }}
         run: python src/build_jgrants.py
 
+      - name: Post live unposted subsidies to X
+        env:
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+          MAX_X_POSTS_PER_RUN: ${{ vars.MAX_X_POSTS_PER_RUN }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: python src/post_to_x.py
+
       - name: Commit and push updates
         run: |
           git config user.name "github-actions[bot]"
