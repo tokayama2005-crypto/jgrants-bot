@@ -38,15 +38,12 @@ jobs:
           MAX_NEW_PER_RUN: ${{ vars.MAX_NEW_PER_RUN || '5' }}
         run: python src/build_jgrants.py
 
-      - name: Post live unposted subsidies to X
+      - name: Notify X post draft to Discord
         env:
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
-          MAX_X_POSTS_PER_RUN: ${{ vars.MAX_X_POSTS_PER_RUN }}
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-        run: python src/post_to_x.py
+          MAX_X_NOTIFY_PER_RUN: ${{ vars.MAX_X_NOTIFY_PER_RUN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python src/notify_x_discord.py
 
       - name: Commit and push updates
         run: |
