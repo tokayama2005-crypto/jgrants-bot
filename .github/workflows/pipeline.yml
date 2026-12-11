@@ -2,7 +2,7 @@ name: J-Grants Auto Pipeline
 
 on:
   schedule:
-    - cron: "0 22,10 * * *" # JST 07:00 / 19:00
+    - cron: '0 3,10,22 * * *' # JST 12:00, 19:00, 07:00
   workflow_dispatch:
 
 permissions:
