@@ -1,5 +1,7 @@
-"""公開済みの新着補助金の「完成済みX投稿文＋ワンタップ投稿リンク」を Discord へ自動通知するスクリプト。
+"""公開済みの新着補助金の「X本ポスト（URLなし・伸びやすい）＋リプ欄用（URL付き）」を Discord へ自動通知するスクリプト。
 - 完全無料（X API課金不要・Python標準ライブラリのみ）
+- Xアルゴリズム対策：1ポスト目から外部URLを除外し、1行目に金額フック・ハッシュタグは1個に最適化
+- 2ポスト目（リプ欄用）に注意点＋サイトURLをセットで通知
 - data/notified_x_discord.json で通知済みIDを記録し、重複通知を防止
 - 公開URLが本番でHTTP 200応答するページのみ通知（デプロイ前の404事故を防止）
 - DISCORD_WEBHOOK_URL 未設定時はエラー終了せず正常スキップ
@@ -10,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -81,20 +84,20 @@ def parse_end_dt(dt_str: str | None) -> datetime | None:
 
 def format_max_limit(raw_val) -> str:
     if raw_val is None or raw_val == "":
-        return "上限額は公募要領を確認"
+        return ""
     try:
         num = int(float(raw_val))
     except (TypeError, ValueError):
-        return str(raw_val)
+        return ""
     if num <= 0:
-        return "上限額は公募要領を確認"
+        return ""
     if num >= 100_000_000:
         oku = num / 100_000_000
-        return f"最大 {oku:.1f}億円".replace(".0億円", "億円")
+        return f"最大{oku:.1f}億円".replace(".0億円", "億円")
     if num >= 10_000:
         man = num // 10_000
-        return f"最大 {man:,}万円"
-    return f"最大 {num:,}円"
+        return f"最大{man:,}万円"
+    return f"最大{num:,}円"
 
 
 def format_end_date(dt_str: str | None) -> str:
@@ -106,47 +109,129 @@ def format_end_date(dt_str: str | None) -> str:
     return jst_dt.strftime("%Y/%m/%d")
 
 
-def build_post_text(item: dict, page_url: str) -> str:
+def clean_rate(raw_rate) -> str:
+    rate = str(raw_rate or "").strip()
+    if not rate or rate in ("不明", "なし", "-", "—", "公募要領を確認"):
+        return ""
+    if len(rate) > 16:
+        rate = rate[:15] + "…"
+    return rate
+
+
+def build_hook_badge(item: dict) -> str:
+    """タイムラインで指を止める1行目フック（金額・補助率優先）を生成する。"""
+    max_limit = format_max_limit(item.get("subsidy_max_limit"))
+    rate = clean_rate(item.get("subsidy_rate"))
+    parts: list[str] = []
+    if max_limit:
+        parts.append(max_limit)
+    if rate:
+        parts.append(f"補助率{rate}")
+    if parts:
+        return "【" + "｜".join(parts) + "】"
+    return "【補助金速報】"
+
+
+def extract_short_expense(item: dict) -> str:
+    exps = item.get("eligible_expenses")
+    if not isinstance(exps, list) or not exps:
+        return ""
+    cleaned = [str(x).strip() for x in exps if str(x).strip()]
+    if not cleaned:
+        return ""
+    first = cleaned[0]
+    if len(first) > 22:
+        first = first[:21] + "…"
+    return f"{first} ほか" if len(cleaned) >= 2 else first
+
+
+def build_main_post_text(item: dict) -> str:
+    """1ポスト目（外部URLなし・金額フック強め・ハッシュタグ1個）を生成する。"""
+    hook = build_hook_badge(item)
     title = str(item.get("plain_title") or item.get("official_title") or "新着補助金").strip()
     one_liner = str(item.get("one_liner") or "").strip()
-    max_limit = format_max_limit(item.get("subsidy_max_limit"))
-    rate = str(item.get("subsidy_rate") or "").strip()
     area = str(item.get("target_area") or "全国").strip()
     if len(area) > 12:
         area = area[:11] + "…"
     end_date = format_end_date(item.get("acceptance_end_datetime"))
+    expense_short = extract_short_expense(item)
 
-    rate_part = f"（補助率 {rate}）" if rate and rate != "不明" else ""
-    hashtags = "#補助金 #中小企業 #個人事業主"
+    footer_cta = "詳細・対象要件・注意点はリプ欄👇\n#補助金"
 
-    def compose(t: str, s: str) -> str:
+    def compose(t: str, s: str, exp: str) -> str:
         lines = [
-            f"【補助金速報】{t}",
-            f"上限：{max_limit}{rate_part}",
-            f"締切：{end_date}｜対象：{area}",
+            f"{hook}",
+            t,
+            "",
+            f"・対象：{area}｜締切：{end_date}",
         ]
+        if exp:
+            lines.append(f"・経費例：{exp}")
         if s:
             lines.append("")
             lines.append(s)
-        lines.extend(["", f"詳細・注意点👇\n{page_url}", hashtags])
+        lines.extend(["", footer_cta])
         return "\n".join(lines)
 
-    post = compose(title, one_liner)
-    if x_weighted_len(post, page_url) <= X_MAX_WEIGHTED_CHARS:
+    # 1. 全盛りで収まるか確認
+    post = compose(title, one_liner, expense_short)
+    if x_weighted_len(post) <= X_MAX_WEIGHTED_CHARS:
         return post
 
-    base_no_summary = compose(title, "")
-    remain = X_MAX_WEIGHTED_CHARS - x_weighted_len(base_no_summary, page_url) - 2
-    if remain >= 20 and one_liner:
-        trimmed_summary = truncate_to_weight(one_liner, remain)
-        post = compose(title, trimmed_summary)
-        if x_weighted_len(post, page_url) <= X_MAX_WEIGHTED_CHARS:
+    # 2. one_liner を文字数に合わせて短縮（経費例あり）
+    base_with_exp = compose(title, "", expense_short)
+    remain = X_MAX_WEIGHTED_CHARS - x_weighted_len(base_with_exp) - 2
+    if remain >= 24 and one_liner:
+        post = compose(title, truncate_to_weight(one_liner, remain), expense_short)
+        if x_weighted_len(post) <= X_MAX_WEIGHTED_CHARS:
             return post
 
-    base_min = compose("", "")
-    remain_title = X_MAX_WEIGHTED_CHARS - x_weighted_len(base_min, page_url)
-    trimmed_title = truncate_to_weight(title, remain_title)
-    return compose(trimmed_title, "")
+    # 3. 経費例を外して one_liner を収める
+    post_no_exp = compose(title, one_liner, "")
+    if x_weighted_len(post_no_exp) <= X_MAX_WEIGHTED_CHARS:
+        return post_no_exp
+
+    base_no_exp = compose(title, "", "")
+    remain2 = X_MAX_WEIGHTED_CHARS - x_weighted_len(base_no_exp) - 2
+    if remain2 >= 20 and one_liner:
+        post = compose(title, truncate_to_weight(one_liner, remain2), "")
+        if x_weighted_len(post) <= X_MAX_WEIGHTED_CHARS:
+            return post
+
+    # 4. タイトルを短縮して確実に280以内に収める
+    base_min = compose("", "", "")
+    remain_title = X_MAX_WEIGHTED_CHARS - x_weighted_len(base_min)
+    return compose(truncate_to_weight(title, remain_title), "", "")
+
+
+def build_reply_post_text(item: dict, page_url: str) -> str:
+    """2ポスト目（リプライ欄用：注意点＋サイトURL）を生成する。"""
+    caution = str(item.get("caution_point") or "").strip()
+    caution = re.sub(r"\s+", " ", caution)
+
+    def compose_reply(c: str) -> str:
+        lines: list[str] = []
+        if c:
+            lines.append(f"⚠️申請時の注意点：{c}")
+            lines.append("")
+        lines.append("▼ 対象要件・対象経費・公式リンクまとめ")
+        lines.append(page_url)
+        return "\n".join(lines)
+
+    if not caution:
+        return compose_reply("")
+
+    reply = compose_reply(caution)
+    if x_weighted_len(reply, page_url) <= X_MAX_WEIGHTED_CHARS:
+        return reply
+
+    base_reply = compose_reply("")
+    # "⚠️申請時の注意点：" + 2改行分の余白を差し引く
+    prefix_weight = x_weighted_len("⚠️申請時の注意点：\n\n")
+    remain = X_MAX_WEIGHTED_CHARS - x_weighted_len(base_reply, page_url) - prefix_weight
+    if remain >= 20:
+        return compose_reply(truncate_to_weight(caution, remain))
+    return base_reply
 
 
 def build_x_intent_url(post_text: str) -> str:
@@ -167,31 +252,50 @@ def is_live_page_ready(url: str) -> bool:
         return False
 
 
-def send_discord_webhook(webhook_url: str, item: dict, page_url: str, post_text: str) -> None:
+def send_discord_webhook(
+    webhook_url: str,
+    item: dict,
+    page_url: str,
+    main_text: str,
+    reply_text: str,
+) -> None:
     title = str(item.get("plain_title") or item.get("official_title") or "新着補助金").strip()
-    intent_url = build_x_intent_url(post_text)
-    safe_block = post_text.replace("```", "---")
+    intent_url = build_x_intent_url(main_text)
+    safe_main = main_text.replace("```", "---")
+    safe_reply = reply_text.replace("```", "---")
+
+    max_limit_label = format_max_limit(item.get("subsidy_max_limit")) or "上限額は公募要領を確認"
+    end_label = format_end_date(item.get("acceptance_end_datetime"))
 
     description = (
-        f"**[🚀 ワンタップでX投稿画面を開く]({intent_url})**\n"
-        f"（Xアプリまたはブラウザが投稿文入力済みの状態で開きます）\n\n"
-        f"**コピペ用テキスト:**\n"
-        f"```\n{safe_block}\n```"
+        f"**[🚀 ① ワンタップでX本ポスト画面を開く（URLなし）]({intent_url})**\n"
+        f"1. 上のリンクをタップしてそのまま **「ポスト」**\n"
+        f"2. 下の **② リプ欄用** をコピーして、自分のポストに **返信（リプライ）** でURLを貼る"
     )
-    if len(description) > 4000:
-        description = description[:3990] + "\n```"
 
     payload = {
         "username": "補助金X投稿アシスタント",
-        "content": "📣 **新しいX投稿案が届きました**（リンクをタップして「ポスト」を押すだけで投稿できます）",
+        "content": "📣 **X投稿案（URLリプ分離版）が届きました**",
         "embeds": [
             {
                 "title": title[:250],
                 "url": page_url,
                 "description": description,
                 "color": 0x1D9BF0,
+                "fields": [
+                    {
+                        "name": "📝 ① 本ポスト本文（確認・コピペ用）",
+                        "value": f"```\n{safe_main[:990]}\n```",
+                        "inline": False,
+                    },
+                    {
+                        "name": "💬 ② リプ欄用テキスト（コピーして自分の投稿に返信）",
+                        "value": f"```\n{safe_reply[:990]}\n```",
+                        "inline": False,
+                    },
+                ],
                 "footer": {
-                    "text": f"締切: {format_end_date(item.get('acceptance_end_datetime'))} | 上限: {format_max_limit(item.get('subsidy_max_limit'))}"
+                    "text": f"締切: {end_label} | 上限: {max_limit_label}"
                 },
             }
         ],
@@ -227,7 +331,7 @@ def save_notified(notified: dict) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="新着補助金のX投稿案をDiscordへ自動通知します。")
+    parser = argparse.ArgumentParser(description="新着補助金のX投稿案（本ポスト＋リプ用）をDiscordへ自動通知します。")
     parser.add_argument("--dry-run", action="store_true", help="Discordへ送らず、生成される投稿文とワンタップURLを表示します。")
     parser.add_argument("--skip-url-check", action="store_true", help="本番URLの生存確認をスキップします。")
     args = parser.parse_args()
@@ -291,27 +395,32 @@ def main() -> int:
                 print(f"[Discord] Skipping {sid} for now (page not live yet: {page_url})")
                 continue
 
-        post_text = build_post_text(item, page_url)
-        wlen = x_weighted_len(post_text, page_url)
+        main_text = build_main_post_text(item)
+        reply_text = build_reply_post_text(item, page_url)
+        w_main = x_weighted_len(main_text)
+        w_reply = x_weighted_len(reply_text, page_url)
 
         if args.dry_run:
             print("=" * 60)
-            print(f"[DRY-RUN] ID={sid} | weighted_len={wlen}/{X_MAX_WEIGHTED_CHARS}")
-            print(post_text)
-            print("-" * 60)
-            print("One-tap X URL:", build_x_intent_url(post_text))
+            print(f"[DRY-RUN] ID={sid}")
+            print(f"--- ① 本ポスト (URLなし | {w_main}/{X_MAX_WEIGHTED_CHARS}) ---")
+            print(main_text)
+            print(f"--- ② リプ欄用 (URL付き | {w_reply}/{X_MAX_WEIGHTED_CHARS}) ---")
+            print(reply_text)
+            print("--- ① ワンタップX投稿URL ---")
+            print(build_x_intent_url(main_text))
             print("=" * 60)
             sent_count += 1
             continue
 
         try:
-            send_discord_webhook(webhook_url, item, page_url, post_text)
+            send_discord_webhook(webhook_url, item, page_url, main_text, reply_text)
             notified[sid] = {
                 "notified_at": datetime.now(timezone.utc).isoformat(),
                 "url": page_url,
             }
             save_notified(notified)
-            print(f"[Discord] Sent X draft for {sid} ({page_url})")
+            print(f"[Discord] Sent 2-step X draft for {sid} ({page_url})")
             sent_count += 1
             if sent_count < max_notify:
                 time.sleep(2)
