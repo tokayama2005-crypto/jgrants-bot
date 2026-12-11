@@ -18,6 +18,9 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://jgrants-bot.pages.dev/ogp.jpg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --accent: #1d4ed8; }
     * { box-sizing: border-box; }
@@ -56,6 +59,19 @@
     .aff-banner a { display: inline-block; background: transparent; padding: 0; max-width: 100%; }
     .aff-banner img:not([width="1"]) { max-width: 100%; height: auto; border-radius: 6px; }
     footer a { color: var(--accent); }
+    .filter-bar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; margin: 1.2rem 0 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .filter-input { flex: 1 1 240px; min-width: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; color: var(--text); background: #fff; outline: none; }
+    .filter-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .filter-select { flex: 0 1 210px; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; color: var(--text); background: #fff; cursor: pointer; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+    .filter-chip-group { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .filter-chip { border: 1px solid var(--border); background: #f8fafc; color: var(--text); border-radius: 999px; padding: 0.32rem 0.78rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .filter-chip:hover { border-color: #93c5fd; background: #eff6ff; }
+    .filter-chip[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+    .filter-meta { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: var(--muted); }
+    .filter-reset { background: transparent; border: none; color: #1d4ed8; font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 0.15rem 0.35rem; text-decoration: underline; }
+    .filter-empty { background: var(--card); border: 1px dashed var(--border); border-radius: 10px; padding: 1.4rem 1rem; text-align: center; color: var(--muted); font-size: 0.92rem; margin: 0 0 1.4rem; }
   </style>
 </head>
 <body>
@@ -63,8 +79,29 @@
     <header>
       <div class="pr-note">PR：本サイトはアフィリエイト広告を利用しています</div>
       <h1>IT・小規模事業者向け 補助金かみ砕き速報</h1>
-      <p class="sub">対象: 「IT / DX」 / 地域: 全国 / 募集中: <span id="count">19</span>件（更新: 2026-12-11 16:12 JST）</p>
+      <p class="sub">対象: 「IT / DX」 / 地域: 全国 / 募集中: <span id="count">19</span>件（更新: 2026-12-11 16:22 JST）</p>
     </header>
+    <section class="filter-bar" id="grant-filter-bar" aria-label="補助金の検索と絞り込み">
+      <div class="filter-row">
+        <input type="search" id="grant-search-input" class="filter-input" placeholder="キーワード検索（例：福岡、ホームページ、省エネ、創業）" aria-label="キーワードで絞り込み" />
+        <select id="grant-sort-select" class="filter-select" aria-label="並び替え">
+          <option value="default">締切が近い順（標準）</option>
+          <option value="limit_desc">上限額が高い順</option>
+          <option value="end_desc">締切に余裕がある順</option>
+        </select>
+      </div>
+      <div class="filter-chips">
+        <div class="filter-chip-group">
+          <button type="button" class="filter-chip" id="filter-national-btn" aria-pressed="false">全国対象のみ</button>
+          <button type="button" class="filter-chip" id="filter-soon-btn" aria-pressed="false">締切14日以内</button>
+        </div>
+        <div class="filter-meta">
+          <span id="grant-count-label">表示中: 19 / 19件</span>
+          <button type="button" class="filter-reset" id="grant-reset-btn" hidden>条件をリセット</button>
+        </div>
+      </div>
+    </section>
+    <p id="grant-no-match" class="filter-empty" hidden>条件に一致する補助金が見つかりませんでした。検索ワードや絞り込み条件を変更してお試しください。</p>
 
     <div class="search-bar">
       <input id="filterInput" type="search" placeholder="キーワード・都道府県・業種で絞り込み..." aria-label="補助金を絞り込む" />
@@ -72,7 +109,7 @@
 
     <main id="list">
       
-      <article class="card" data-search="海外での特許や商標の取得費用を最大50万円補助 海外での権利化にかかる経費の2分の1、最大50万円が補助されます。 全国 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【令和８年度】inpit外国出願補助金（中間手続補助）">
+      <article class="card" data-search="海外での特許や商標の取得費用を最大50万円補助 海外での権利化にかかる経費の2分の1、最大50万円が補助されます。 全国 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【令和８年度】inpit外国出願補助金（中間手続補助）" data-grant-card="1" data-area="全国" data-limit="500000" data-end="2026-12-14T08:00Z">
         <div class="badges">
           <span class="badge">最大 50万円</span>
           <span class="badge">補助率: 1/2</span>
@@ -85,7 +122,7 @@
         <div class="meta">対象地域: 全国 ｜ 業種: 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 300名以下</div>
       </article>
       
-      <article class="card" data-search="東京都の若手技術者の奨学金返還支援（企業登録） 東京都内の建設・it・製造業が若手技術者を採用し奨学金を返還する場合、費用の一部が助成されます。 東京都 建設業 / 製造業 / 情報通信業 中小企業人材確保のための奨学金返還支援事業【令和８年度企業登録】">
+      <article class="card" data-search="東京都の若手技術者の奨学金返還支援（企業登録） 東京都内の建設・it・製造業が若手技術者を採用し奨学金を返還する場合、費用の一部が助成されます。 東京都 建設業 / 製造業 / 情報通信業 中小企業人材確保のための奨学金返還支援事業【令和８年度企業登録】" data-grant-card="1" data-area="東京都" data-limit="" data-end="2026-12-17T08:00Z">
         <div class="badges">
           <span class="badge">公式要領を確認</span>
           <span class="badge">補助率: 要確認</span>
@@ -98,7 +135,7 @@
         <div class="meta">対象地域: 東京都 ｜ 業種: 建設業 / 製造業 / 情報通信業 ｜ 従業員数: 従業員数の制約なし</div>
       </article>
       
-      <article class="card" data-search="中堅企業向け：事業再編の知財調査費用を最大650万円補助 事業再編計画の認定を受けた従業員901名以上の中堅企業を対象に、工業所有権の保護や利用に必要な調査等の経費を最大650万円（補助率1/3以内）まで支援します。 全国 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 inpit事業再編計画支援事業補助金（令和８年度）">
+      <article class="card" data-search="中堅企業向け：事業再編の知財調査費用を最大650万円補助 事業再編計画の認定を受けた従業員901名以上の中堅企業を対象に、工業所有権の保護や利用に必要な調査等の経費を最大650万円（補助率1/3以内）まで支援します。 全国 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 inpit事業再編計画支援事業補助金（令和８年度）" data-grant-card="1" data-area="全国" data-limit="6500000" data-end="2026-12-18T08:00Z">
         <div class="badges">
           <span class="badge">最大 650万円</span>
           <span class="badge">補助率: 1/3以内</span>
@@ -111,7 +148,7 @@
         <div class="meta">対象地域: 全国 ｜ 業種: 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 901名以上</div>
       </article>
       
-      <article class="card" data-search="外国での特許や商標の取得費用を最大300万円まで支援 外国での権利化にかかる経費の半分、最大300万円が補助されます。 全国 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【令和９年度・第１回】inpit外国出願補助金">
+      <article class="card" data-search="外国での特許や商標の取得費用を最大300万円まで支援 外国での権利化にかかる経費の半分、最大300万円が補助されます。 全国 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【令和９年度・第１回】inpit外国出願補助金" data-grant-card="1" data-area="全国" data-limit="3000000" data-end="2026-12-21T08:00Z">
         <div class="badges">
           <span class="badge">最大 300万円</span>
           <span class="badge">補助率: 1/2</span>
@@ -124,7 +161,7 @@
         <div class="meta">対象地域: 全国 ｜ 業種: 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 300名以下</div>
       </article>
       
-      <article class="card" data-search="久留米市の小規模事業者向け！最大20万円のデジタル化支援補助金 久留米市内の小規模事業者が取り組む、業務効率化のためのソフトウェア導入や機器購入に最大20万円（補助率1/2）が使えます。 福岡県 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【久留米市】久留米市小規模事業者デジタル化支援補助金（令和８年度）">
+      <article class="card" data-search="久留米市の小規模事業者向け！最大20万円のデジタル化支援補助金 久留米市内の小規模事業者が取り組む、業務効率化のためのソフトウェア導入や機器購入に最大20万円（補助率1/2）が使えます。 福岡県 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【久留米市】久留米市小規模事業者デジタル化支援補助金（令和８年度）" data-grant-card="1" data-area="福岡県" data-limit="200000" data-end="2026-12-28T08:15Z">
         <div class="badges">
           <span class="badge">最大 20万円</span>
           <span class="badge">補助率: 1/2</span>
@@ -137,7 +174,7 @@
         <div class="meta">対象地域: 福岡県 ｜ 業種: 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 20名以下</div>
       </article>
       
-      <article class="card" data-search="建築物の環境性能向上とbim活用を支援する事業 建築物の環境負荷削減（gx）とit活用による生産性向上（dx）に要する費用が補助されます。 全国 建設業 建築ｇｘ・ｄx推進事業（令和８年度）【代表事業者及び事業者の登録】">
+      <article class="card" data-search="建築物の環境性能向上とbim活用を支援する事業 建築物の環境負荷削減（gx）とit活用による生産性向上（dx）に要する費用が補助されます。 全国 建設業 建築ｇｘ・ｄx推進事業（令和８年度）【代表事業者及び事業者の登録】" data-grant-card="1" data-area="全国" data-limit="" data-end="2026-12-31T14:59Z">
         <div class="badges">
           <span class="badge">公式要領を確認</span>
           <span class="badge">補助率: 要確認</span>
@@ -150,7 +187,7 @@
         <div class="meta">対象地域: 全国 ｜ 業種: 建設業 ｜ 従業員数: 従業員数の制約なし</div>
       </article>
       
-      <article class="card" data-search="建築物のco2削減とdx化を応援する補助金 建築bimデータの作成やco2評価実施にかかる費用に補助金が使えます。 全国 建設業 令和8年度　建築gx・dx推進事業">
+      <article class="card" data-search="建築物のco2削減とdx化を応援する補助金 建築bimデータの作成やco2評価実施にかかる費用に補助金が使えます。 全国 建設業 令和8年度　建築gx・dx推進事業" data-grant-card="1" data-area="全国" data-limit="" data-end="2026-12-31T14:59Z">
         <div class="badges">
           <span class="badge">公式要領を確認</span>
           <span class="badge">補助率: 要確認</span>
@@ -163,7 +200,7 @@
         <div class="meta">対象地域: 全国 ｜ 業種: 建設業 ｜ 従業員数: 従業員数の制約なし</div>
       </article>
       
-      <article class="card" data-search="茅野市の製造業・it業向け設備投資・環境改善補助金 茅野市内の製造業や情報サービス業などを対象に、労務環境の改善や競争力強化のための設備投資や専門家指導費用を最大55万円まで支援します。 長野県 製造業 / 情報通信業 【長野県茅野市】製造業等労務環境改善・競争力強化促進補助金">
+      <article class="card" data-search="茅野市の製造業・it業向け設備投資・環境改善補助金 茅野市内の製造業や情報サービス業などを対象に、労務環境の改善や競争力強化のための設備投資や専門家指導費用を最大55万円まで支援します。 長野県 製造業 / 情報通信業 【長野県茅野市】製造業等労務環境改善・競争力強化促進補助金" data-grant-card="1" data-area="長野県" data-limit="" data-end="2027-02-28T14:59Z">
         <div class="badges">
           <span class="badge">公式要領を確認</span>
           <span class="badge">補助率: 要確認</span>
@@ -176,7 +213,7 @@
         <div class="meta">対象地域: 長野県 ｜ 業種: 製造業 / 情報通信業 ｜ 従業員数: 300名以下</div>
       </article>
       
-      <article class="card" data-search="東京都の中小企業向け！従業員の研修費用を最大250万円まで助成 東京都内の企業が従業員に行うスキルアップ研修やdxリスキリングの費用として最大250万円が使えます。 東京都 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 公務（他に分類されるものを除く） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 令和８年度スキルアップ支援事業">
+      <article class="card" data-search="東京都の中小企業向け！従業員の研修費用を最大250万円まで助成 東京都内の企業が従業員に行うスキルアップ研修やdxリスキリングの費用として最大250万円が使えます。 東京都 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 公務（他に分類されるものを除く） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 令和８年度スキルアップ支援事業" data-grant-card="1" data-area="東京都" data-limit="2500000" data-end="2027-02-28T15:00Z">
         <div class="badges">
           <span class="badge">最大 250万円</span>
           <span class="badge">補助率: 事業内スキルアップ助成金：助成対象受講者1人1時間あたり800円(上限：事業外スキルアップ助成金と合計して150万円/社・年度) ◆ 事業外スキルアップ助成金：助成対象経費の2分の1または3分の2(上限：25,000円/1人1研修、事業内スキルアップ助成金と合計して150万円/社・年度) ◆ DXリスキリング助成金：助成対象経費の4分の3(上限：75,000円/1人1研修、100万円/社・年度)</span>
@@ -189,7 +226,7 @@
         <div class="meta">対象地域: 東京都 ｜ 業種: 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 公務（他に分類されるものを除く） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 従業員数の制約なし</div>
       </article>
       
-      <article class="card" data-search="茅野市へ進出するit企業へ最大50万円を支給 長野県外に本社を置く法人企業が茅野市内で新しく事業所を開設・操業した場合、最大50万円の奨励金が受給できます。 長野県 情報通信業 【長野県茅野市】ｉｔ関連企業誘致奨励金">
+      <article class="card" data-search="茅野市へ進出するit企業へ最大50万円を支給 長野県外に本社を置く法人企業が茅野市内で新しく事業所を開設・操業した場合、最大50万円の奨励金が受給できます。 長野県 情報通信業 【長野県茅野市】ｉｔ関連企業誘致奨励金" data-grant-card="1" data-area="長野県" data-limit="500000" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">最大 50万円</span>
           <span class="badge">補助率: 要確認</span>
@@ -202,7 +239,7 @@
         <div class="meta">対象地域: 長野県 ｜ 業種: 情報通信業 ｜ 従業員数: 従業員数の制約なし</div>
       </article>
       
-      <article class="card" data-search="東京都の医療機関向けマイナンバーカード利活用補助金 東京都内の医療機関や薬局がpmh接続のシステム改修を行う際、最大14万円の費用補助が受けられます。 東京都 医療、福祉 令和７年度こどもdx推進に向けた医療機関等におけるマイナンバーカード利活用推進事業補助金">
+      <article class="card" data-search="東京都の医療機関向けマイナンバーカード利活用補助金 東京都内の医療機関や薬局がpmh接続のシステム改修を行う際、最大14万円の費用補助が受けられます。 東京都 医療、福祉 令和７年度こどもdx推進に向けた医療機関等におけるマイナンバーカード利活用推進事業補助金" data-grant-card="1" data-area="東京都" data-limit="141000" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">最大 14万円</span>
           <span class="badge">補助率: 1/4</span>
@@ -215,7 +252,7 @@
         <div class="meta">対象地域: 東京都 ｜ 業種: 医療、福祉 ｜ 従業員数: 従業員数の制約なし</div>
       </article>
       
-      <article class="card" data-search="茅野市の中小企業向け人材育成・経営改善サポート補助金 技術力や経営力の強化を目的とした研修の受講や開催にかかる経費として、受講は1人1万円（上限10万円）、開催は1事業5万円まで補助が受けられます。 長野県 建設業 / 製造業 / 情報通信業 / 卸売業、小売業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 【長野県茅野市】中小企業人材育成等支援補助金">
+      <article class="card" data-search="茅野市の中小企業向け人材育成・経営改善サポート補助金 技術力や経営力の強化を目的とした研修の受講や開催にかかる経費として、受講は1人1万円（上限10万円）、開催は1事業5万円まで補助が受けられます。 長野県 建設業 / 製造業 / 情報通信業 / 卸売業、小売業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 【長野県茅野市】中小企業人材育成等支援補助金" data-grant-card="1" data-area="長野県" data-limit="" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">公式要領を確認</span>
           <span class="badge">補助率: 要確認</span>
@@ -228,7 +265,7 @@
         <div class="meta">対象地域: 長野県 ｜ 業種: 建設業 / 製造業 / 情報通信業 / 卸売業、小売業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 ｜ 従業員数: 300名以下</div>
       </article>
       
-      <article class="card" data-search="東京都の医療機関向けマイナンバーカード利活用補助金 東京都内の医療機関や薬局がマイナンバーカードの受給者証利用に向けたシステム改修を行う際、最大14万円まで費用の一部が補助されます。 東京都 医療、福祉 令和６年度こどもdx推進に向けた医療機関等におけるマイナンバーカード利活用推進事業補助金">
+      <article class="card" data-search="東京都の医療機関向けマイナンバーカード利活用補助金 東京都内の医療機関や薬局がマイナンバーカードの受給者証利用に向けたシステム改修を行う際、最大14万円まで費用の一部が補助されます。 東京都 医療、福祉 令和６年度こどもdx推進に向けた医療機関等におけるマイナンバーカード利活用推進事業補助金" data-grant-card="1" data-area="東京都" data-limit="141000" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">最大 14万円</span>
           <span class="badge">補助率: 1/4</span>
@@ -241,7 +278,7 @@
         <div class="meta">対象地域: 東京都 ｜ 業種: 医療、福祉 ｜ 従業員数: 従業員数の制約なし</div>
       </article>
       
-      <article class="card" data-search="医療機関のマイナンバーカード利活用システム改修費補助 東京都内の病院・診療所・薬局を対象に、pmh接続に必要なシステム改修費などの一部を最大14万円まで補助します。 東京都 医療、福祉 【令和８年度】医療機関等におけるマイナンバーカード利活用推進事業補助金">
+      <article class="card" data-search="医療機関のマイナンバーカード利活用システム改修費補助 東京都内の病院・診療所・薬局を対象に、pmh接続に必要なシステム改修費などの一部を最大14万円まで補助します。 東京都 医療、福祉 【令和８年度】医療機関等におけるマイナンバーカード利活用推進事業補助金" data-grant-card="1" data-area="東京都" data-limit="141000" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">最大 14万円</span>
           <span class="badge">補助率: 1/4</span>
@@ -254,7 +291,7 @@
         <div class="meta">対象地域: 東京都 ｜ 業種: 医療、福祉 ｜ 従業員数: 従業員数の制約なし</div>
       </article>
       
-      <article class="card" data-search="茅野市で創業する方へ一律10万円を支給する奨励金 茅野市内で創業し特定創業支援等事業の証明書を受けた方に、一律10万円の奨励金が支給されます。 長野県 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【長野県茅野市】特定創業者等支援奨励金（特定創業者）">
+      <article class="card" data-search="茅野市で創業する方へ一律10万円を支給する奨励金 茅野市内で創業し特定創業支援等事業の証明書を受けた方に、一律10万円の奨励金が支給されます。 長野県 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【長野県茅野市】特定創業者等支援奨励金（特定創業者）" data-grant-card="1" data-area="長野県" data-limit="100000" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">最大 10万円</span>
           <span class="badge">補助率: 定額支給（要件を満たした場合、一律10万円）</span>
@@ -267,7 +304,7 @@
         <div class="meta">対象地域: 長野県 ｜ 業種: 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 300名以下</div>
       </article>
       
-      <article class="card" data-search="岡崎市での創業時における信用保証料の補助金 愛知県の創業等支援資金を利用して岡崎市で創業した方を対象に、支払った保証料の45％（最大20万円）が補助されます。 愛知県 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 岡崎市創業資金保証料補助金">
+      <article class="card" data-search="岡崎市での創業時における信用保証料の補助金 愛知県の創業等支援資金を利用して岡崎市で創業した方を対象に、支払った保証料の45％（最大20万円）が補助されます。 愛知県 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 岡崎市創業資金保証料補助金" data-grant-card="1" data-area="愛知県" data-limit="200000" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">最大 20万円</span>
           <span class="badge">補助率: 当該融資に係る保証料の45％の額</span>
@@ -280,7 +317,7 @@
         <div class="meta">対象地域: 愛知県 ｜ 業種: 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 300名以下</div>
       </article>
       
-      <article class="card" data-search="岡崎市での創業融資の利子を最大20万円まで補助 岡崎市内で日本政策金融公庫から融資を受けて創業した方に、支払った利子の45％（最大20万円）を補助します。 愛知県 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 岡崎市創業資金利子補給補助金">
+      <article class="card" data-search="岡崎市での創業融資の利子を最大20万円まで補助 岡崎市内で日本政策金融公庫から融資を受けて創業した方に、支払った利子の45％（最大20万円）を補助します。 愛知県 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 岡崎市創業資金利子補給補助金" data-grant-card="1" data-area="愛知県" data-limit="200000" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">最大 20万円</span>
           <span class="badge">補助率: 遅滞なく返済した2回目から7回目の利子の45％ 。 （※車検証の交付が2回目の利子支払日以降となる場合は、交付日以後の初回支払を含め連続する6回分 ） ただし、岡崎市多様な働き方推進事業者認証制度 「ウィズ認証」を取得している場合は 60％に優遇されます。</span>
@@ -293,7 +330,7 @@
         <div class="meta">対象地域: 愛知県 ｜ 業種: 漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 300名以下</div>
       </article>
       
-      <article class="card" data-search="東海市の制度融資の信用保証料を最大12万円補助 対象の制度融資を利用して支払った信用保証料の一部または全額（最大12万円）が戻ってきます。 愛知県 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【東海市】小規模企業等振興資金等信用保証料補助金">
+      <article class="card" data-search="東海市の制度融資の信用保証料を最大12万円補助 対象の制度融資を利用して支払った信用保証料の一部または全額（最大12万円）が戻ってきます。 愛知県 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【東海市】小規模企業等振興資金等信用保証料補助金" data-grant-card="1" data-area="愛知県" data-limit="120000" data-end="2027-03-31T07:00Z">
         <div class="badges">
           <span class="badge">最大 12万円</span>
           <span class="badge">補助率: 通常資金: 60% /小口資金: 80% /セーフティネット: 100% / 創業等支援資金: 100%</span>
@@ -306,7 +343,7 @@
         <div class="meta">対象地域: 愛知県 ｜ 業種: 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 ｜ 従業員数: 300名以下</div>
       </article>
       
-      <article class="card" data-search="鈴鹿市で新しくお店や会社を始める方の初期費用補助（最大30万円） 令和7年4月以降に鈴鹿市内で創業した市民の方へ、創業にかかる初期経費の2分の1（最大30万円）を補助します。 三重県 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【三重県　鈴鹿市】令和8年度創業促進補助金">
+      <article class="card" data-search="鈴鹿市で新しくお店や会社を始める方の初期費用補助（最大30万円） 令和7年4月以降に鈴鹿市内で創業した市民の方へ、創業にかかる初期経費の2分の1（最大30万円）を補助します。 三重県 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉 【三重県　鈴鹿市】令和8年度創業促進補助金" data-grant-card="1" data-area="三重県" data-limit="300000" data-end="2027-03-31T14:59Z">
         <div class="badges">
           <span class="badge">最大 30万円</span>
           <span class="badge">補助率: 2分の1（1,000円未満切捨て）</span>
@@ -423,6 +460,159 @@
       }
       if (countEl) countEl.textContent = String(visible);
     });
+  </script>
+  <script>
+  (function () {
+    const cards = Array.from(document.querySelectorAll('[data-grant-card="1"]'));
+    const bar = document.getElementById('grant-filter-bar');
+    if (!bar || cards.length === 0) {
+      if (bar && cards.length === 0) bar.hidden = true;
+      return;
+    }
+
+    const searchInput = document.getElementById('grant-search-input');
+    const sortSelect = document.getElementById('grant-sort-select');
+    const nationalBtn = document.getElementById('filter-national-btn');
+    const soonBtn = document.getElementById('filter-soon-btn');
+    const countLabel = document.getElementById('grant-count-label');
+    const resetBtn = document.getElementById('grant-reset-btn');
+    const noMatchEl = document.getElementById('grant-no-match');
+
+    const lastCard = cards[cards.length - 1];
+    const parent = lastCard.parentNode;
+    const anchor = document.createElement('span');
+    anchor.style.display = 'none';
+    parent.insertBefore(anchor, lastCard.nextSibling);
+
+    function norm(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    function parseLimit(el, text) {
+      const attr = el.getAttribute('data-limit');
+      if (attr && attr.trim() !== '') {
+        const n = Number(attr);
+        if (!Number.isNaN(n) && n > 0) return n;
+      }
+      const m = text.match(/(?:最大|上限)\s*([\d,]+(?:\.\d+)?)\s*(億|万)?\s*円/);
+      if (m) {
+        const base = parseFloat(m[1].replace(/,/g, ''));
+        if (!Number.isNaN(base)) {
+          if (m[2] === '億') return base * 100000000;
+          if (m[2] === '万') return base * 10000;
+          return base;
+        }
+      }
+      return 0;
+    }
+
+    function parseEndTs(el, text) {
+      const attr = el.getAttribute('data-end');
+      if (attr && attr.trim() !== '') {
+        const ts = Date.parse(attr.trim());
+        if (!Number.isNaN(ts)) return ts;
+      }
+      const m = text.match(/(\d{4})[年\/\-](\d{1,2})[月\/\-](\d{1,2})/);
+      if (m) {
+        const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59);
+        return d.getTime();
+      }
+      return null;
+    }
+
+    function parseRemainingDays(endTs, text) {
+      if (endTs !== null) {
+        const now = Date.now();
+        return Math.ceil((endTs - now) / 86400000);
+      }
+      if (/本日締切|今日締切/.test(text)) return 0;
+      const m = text.match(/(?:残り|あと)\s*(\d+)\s*日/);
+      if (m) return Number(m[1]);
+      return null;
+    }
+
+    const records = cards.map(function (el, idx) {
+      const rawText = el.textContent || '';
+      const areaAttr = el.getAttribute('data-area') || '';
+      const endTs = parseEndTs(el, rawText);
+      return {
+        el: el,
+        origIndex: idx,
+        searchText: norm(rawText + ' ' + areaAttr),
+        isNational: /全国/.test(areaAttr || rawText),
+        limitVal: parseLimit(el, rawText),
+        endTs: endTs,
+        remDays: parseRemainingDays(endTs, rawText)
+      };
+    });
+
+    function applyFilterAndSort() {
+      const q = norm(searchInput.value).trim();
+      const tokens = q ? q.split(/[\s\u3000]+/).filter(Boolean) : [];
+      const onlyNational = nationalBtn.getAttribute('aria-pressed') === 'true';
+      const onlySoon = soonBtn.getAttribute('aria-pressed') === 'true';
+      const sortMode = sortSelect.value;
+
+      const sorted = records.slice().sort(function (a, b) {
+        if (sortMode === 'limit_desc') {
+          if (b.limitVal !== a.limitVal) return b.limitVal - a.limitVal;
+          return a.origIndex - b.origIndex;
+        }
+        if (sortMode === 'end_desc') {
+          const aHas = a.endTs !== null;
+          const bHas = b.endTs !== null;
+          if (aHas && bHas && b.endTs !== a.endTs) return b.endTs - a.endTs;
+          if (aHas !== bHas) return aHas ? -1 : 1;
+          return a.origIndex - b.origIndex;
+        }
+        return a.origIndex - b.origIndex;
+      });
+
+      let visibleCount = 0;
+      for (const rec of sorted) {
+        parent.insertBefore(rec.el, anchor);
+        let ok = true;
+        if (tokens.length > 0) {
+          for (const tk of tokens) {
+            if (rec.searchText.indexOf(tk) === -1) {
+              ok = false;
+              break;
+            }
+          }
+        }
+        if (ok && onlyNational && !rec.isNational) ok = false;
+        if (ok && onlySoon && (rec.remDays === null || rec.remDays < 0 || rec.remDays > 14)) ok = false;
+
+        rec.el.hidden = !ok;
+        if (ok) visibleCount += 1;
+      }
+
+      countLabel.textContent = '表示中: ' + visibleCount + ' / ' + records.length + '件';
+      noMatchEl.hidden = visibleCount > 0;
+      const isFiltered = tokens.length > 0 || onlyNational || onlySoon || sortMode !== 'default';
+      resetBtn.hidden = !isFiltered;
+    }
+
+    searchInput.addEventListener('input', applyFilterAndSort);
+    sortSelect.addEventListener('change', applyFilterAndSort);
+    nationalBtn.addEventListener('click', function () {
+      const next = nationalBtn.getAttribute('aria-pressed') !== 'true';
+      nationalBtn.setAttribute('aria-pressed', String(next));
+      applyFilterAndSort();
+    });
+    soonBtn.addEventListener('click', function () {
+      const next = soonBtn.getAttribute('aria-pressed') !== 'true';
+      soonBtn.setAttribute('aria-pressed', String(next));
+      applyFilterAndSort();
+    });
+    resetBtn.addEventListener('click', function () {
+      searchInput.value = '';
+      sortSelect.value = 'default';
+      nationalBtn.setAttribute('aria-pressed', 'false');
+      soonBtn.setAttribute('aria-pressed', 'false');
+      applyFilterAndSort();
+    });
+  })();
   </script>
 </body>
 </html>

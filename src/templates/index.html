@@ -18,6 +18,9 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="{{ site_base_url }}/ogp.jpg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --accent: #1d4ed8; }
     * { box-sizing: border-box; }
@@ -56,6 +59,19 @@
     .aff-banner a { display: inline-block; background: transparent; padding: 0; max-width: 100%; }
     .aff-banner img:not([width="1"]) { max-width: 100%; height: auto; border-radius: 6px; }
     footer a { color: var(--accent); }
+    .filter-bar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; margin: 1.2rem 0 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .filter-input { flex: 1 1 240px; min-width: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; color: var(--text); background: #fff; outline: none; }
+    .filter-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .filter-select { flex: 0 1 210px; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; color: var(--text); background: #fff; cursor: pointer; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+    .filter-chip-group { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .filter-chip { border: 1px solid var(--border); background: #f8fafc; color: var(--text); border-radius: 999px; padding: 0.32rem 0.78rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .filter-chip:hover { border-color: #93c5fd; background: #eff6ff; }
+    .filter-chip[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+    .filter-meta { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: var(--muted); }
+    .filter-reset { background: transparent; border: none; color: #1d4ed8; font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 0.15rem 0.35rem; text-decoration: underline; }
+    .filter-empty { background: var(--card); border: 1px dashed var(--border); border-radius: 10px; padding: 1.4rem 1rem; text-align: center; color: var(--muted); font-size: 0.92rem; margin: 0 0 1.4rem; }
   </style>
 </head>
 <body>
@@ -65,6 +81,27 @@
       <h1>{{ site_title }}</h1>
       <p class="sub">対象: 「{{ search_keywords }}」 / 地域: {{ target_area }} / 募集中: <span id="count">{{ items|length }}</span>件（更新: {{ updated_at }}）</p>
     </header>
+    <section class="filter-bar" id="grant-filter-bar" aria-label="補助金の検索と絞り込み">
+      <div class="filter-row">
+        <input type="search" id="grant-search-input" class="filter-input" placeholder="キーワード検索（例：福岡、ホームページ、省エネ、創業）" aria-label="キーワードで絞り込み" />
+        <select id="grant-sort-select" class="filter-select" aria-label="並び替え">
+          <option value="default">締切が近い順（標準）</option>
+          <option value="limit_desc">上限額が高い順</option>
+          <option value="end_desc">締切に余裕がある順</option>
+        </select>
+      </div>
+      <div class="filter-chips">
+        <div class="filter-chip-group">
+          <button type="button" class="filter-chip" id="filter-national-btn" aria-pressed="false">全国対象のみ</button>
+          <button type="button" class="filter-chip" id="filter-soon-btn" aria-pressed="false">締切14日以内</button>
+        </div>
+        <div class="filter-meta">
+          <span id="grant-count-label">表示中: {{ items|length }} / {{ items|length }}件</span>
+          <button type="button" class="filter-reset" id="grant-reset-btn" hidden>条件をリセット</button>
+        </div>
+      </div>
+    </section>
+    <p id="grant-no-match" class="filter-empty" hidden>条件に一致する補助金が見つかりませんでした。検索ワードや絞り込み条件を変更してお試しください。</p>
 
     <div class="search-bar">
       <input id="filterInput" type="search" placeholder="キーワード・都道府県・業種で絞り込み..." aria-label="補助金を絞り込む" />
@@ -72,7 +109,7 @@
 
     <main id="list">
       {% for item in items %}
-      <article class="card" data-search="{{ (item.plain_title ~ ' ' ~ item.one_liner ~ ' ' ~ item.target_area ~ ' ' ~ item.industry ~ ' ' ~ item.official_title)|lower }}">
+      <article class="card" data-search="{{ (item.plain_title ~ ' ' ~ item.one_liner ~ ' ' ~ item.target_area ~ ' ' ~ item.industry ~ ' ' ~ item.official_title)|lower }}" data-grant-card="1" data-area="{{ item.target_area or '' }}" data-limit="{{ item.subsidy_max_limit or '' }}" data-end="{{ item.acceptance_end_datetime or '' }}">
         <div class="badges">
           <span class="badge">{{ item.max_limit_label }}</span>
           <span class="badge">補助率: {{ item.subsidy_rate }}</span>
@@ -130,6 +167,159 @@
       }
       if (countEl) countEl.textContent = String(visible);
     });
+  </script>
+  <script>
+  (function () {
+    const cards = Array.from(document.querySelectorAll('[data-grant-card="1"]'));
+    const bar = document.getElementById('grant-filter-bar');
+    if (!bar || cards.length === 0) {
+      if (bar && cards.length === 0) bar.hidden = true;
+      return;
+    }
+
+    const searchInput = document.getElementById('grant-search-input');
+    const sortSelect = document.getElementById('grant-sort-select');
+    const nationalBtn = document.getElementById('filter-national-btn');
+    const soonBtn = document.getElementById('filter-soon-btn');
+    const countLabel = document.getElementById('grant-count-label');
+    const resetBtn = document.getElementById('grant-reset-btn');
+    const noMatchEl = document.getElementById('grant-no-match');
+
+    const lastCard = cards[cards.length - 1];
+    const parent = lastCard.parentNode;
+    const anchor = document.createElement('span');
+    anchor.style.display = 'none';
+    parent.insertBefore(anchor, lastCard.nextSibling);
+
+    function norm(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    function parseLimit(el, text) {
+      const attr = el.getAttribute('data-limit');
+      if (attr && attr.trim() !== '') {
+        const n = Number(attr);
+        if (!Number.isNaN(n) && n > 0) return n;
+      }
+      const m = text.match(/(?:最大|上限)\s*([\d,]+(?:\.\d+)?)\s*(億|万)?\s*円/);
+      if (m) {
+        const base = parseFloat(m[1].replace(/,/g, ''));
+        if (!Number.isNaN(base)) {
+          if (m[2] === '億') return base * 100000000;
+          if (m[2] === '万') return base * 10000;
+          return base;
+        }
+      }
+      return 0;
+    }
+
+    function parseEndTs(el, text) {
+      const attr = el.getAttribute('data-end');
+      if (attr && attr.trim() !== '') {
+        const ts = Date.parse(attr.trim());
+        if (!Number.isNaN(ts)) return ts;
+      }
+      const m = text.match(/(\d{4})[年\/\-](\d{1,2})[月\/\-](\d{1,2})/);
+      if (m) {
+        const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59);
+        return d.getTime();
+      }
+      return null;
+    }
+
+    function parseRemainingDays(endTs, text) {
+      if (endTs !== null) {
+        const now = Date.now();
+        return Math.ceil((endTs - now) / 86400000);
+      }
+      if (/本日締切|今日締切/.test(text)) return 0;
+      const m = text.match(/(?:残り|あと)\s*(\d+)\s*日/);
+      if (m) return Number(m[1]);
+      return null;
+    }
+
+    const records = cards.map(function (el, idx) {
+      const rawText = el.textContent || '';
+      const areaAttr = el.getAttribute('data-area') || '';
+      const endTs = parseEndTs(el, rawText);
+      return {
+        el: el,
+        origIndex: idx,
+        searchText: norm(rawText + ' ' + areaAttr),
+        isNational: /全国/.test(areaAttr || rawText),
+        limitVal: parseLimit(el, rawText),
+        endTs: endTs,
+        remDays: parseRemainingDays(endTs, rawText)
+      };
+    });
+
+    function applyFilterAndSort() {
+      const q = norm(searchInput.value).trim();
+      const tokens = q ? q.split(/[\s\u3000]+/).filter(Boolean) : [];
+      const onlyNational = nationalBtn.getAttribute('aria-pressed') === 'true';
+      const onlySoon = soonBtn.getAttribute('aria-pressed') === 'true';
+      const sortMode = sortSelect.value;
+
+      const sorted = records.slice().sort(function (a, b) {
+        if (sortMode === 'limit_desc') {
+          if (b.limitVal !== a.limitVal) return b.limitVal - a.limitVal;
+          return a.origIndex - b.origIndex;
+        }
+        if (sortMode === 'end_desc') {
+          const aHas = a.endTs !== null;
+          const bHas = b.endTs !== null;
+          if (aHas && bHas && b.endTs !== a.endTs) return b.endTs - a.endTs;
+          if (aHas !== bHas) return aHas ? -1 : 1;
+          return a.origIndex - b.origIndex;
+        }
+        return a.origIndex - b.origIndex;
+      });
+
+      let visibleCount = 0;
+      for (const rec of sorted) {
+        parent.insertBefore(rec.el, anchor);
+        let ok = true;
+        if (tokens.length > 0) {
+          for (const tk of tokens) {
+            if (rec.searchText.indexOf(tk) === -1) {
+              ok = false;
+              break;
+            }
+          }
+        }
+        if (ok && onlyNational && !rec.isNational) ok = false;
+        if (ok && onlySoon && (rec.remDays === null || rec.remDays < 0 || rec.remDays > 14)) ok = false;
+
+        rec.el.hidden = !ok;
+        if (ok) visibleCount += 1;
+      }
+
+      countLabel.textContent = '表示中: ' + visibleCount + ' / ' + records.length + '件';
+      noMatchEl.hidden = visibleCount > 0;
+      const isFiltered = tokens.length > 0 || onlyNational || onlySoon || sortMode !== 'default';
+      resetBtn.hidden = !isFiltered;
+    }
+
+    searchInput.addEventListener('input', applyFilterAndSort);
+    sortSelect.addEventListener('change', applyFilterAndSort);
+    nationalBtn.addEventListener('click', function () {
+      const next = nationalBtn.getAttribute('aria-pressed') !== 'true';
+      nationalBtn.setAttribute('aria-pressed', String(next));
+      applyFilterAndSort();
+    });
+    soonBtn.addEventListener('click', function () {
+      const next = soonBtn.getAttribute('aria-pressed') !== 'true';
+      soonBtn.setAttribute('aria-pressed', String(next));
+      applyFilterAndSort();
+    });
+    resetBtn.addEventListener('click', function () {
+      searchInput.value = '';
+      sortSelect.value = 'default';
+      nationalBtn.setAttribute('aria-pressed', 'false');
+      soonBtn.setAttribute('aria-pressed', 'false');
+      applyFilterAndSort();
+    });
+  })();
   </script>
 </body>
 </html>
