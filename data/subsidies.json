@@ -821,5 +821,128 @@
     ],
     "caution_point": "申請前には必ず岡崎ものづくり推進協議会事務局へ事前相談を行う必要があります。",
     "cta_category": "accounting"
+  },
+  "a0WJ200000CDYW4MAP": {
+    "id": "a0WJ200000CDYW4MAP",
+    "official_title": "岡崎ものづくり支援補助金（見本市等出展事業）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW4MAP",
+    "subsidy_max_limit": 300000,
+    "subsidy_rate": "補助対象経費の1/2以内（予算の範囲内であれば補助限度額に達するまで何回でも申請可能）",
+    "target_area": "愛知県",
+    "industry": "製造業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-03-31T14:59Z",
+    "plain_title": "岡崎市の製造業必見！見本市への出展費用を最大30万円まで補助",
+    "one_liner": "岡崎市内の製造業が販路開拓のために行う見本市等への出展料や会場設営費として、最大30万円（補助率1/2以内）が使えます。",
+    "eligible_targets": [
+      "岡崎市内に本社機能または製造工場を6か月以上有する製造業の法人または個人事業主",
+      "市税を完納していること",
+      "予算がなくなり次第終了となります"
+    ],
+    "eligible_expenses": [
+      "見本市等の出展料",
+      "見本市等の主催者に対して申し込む会場設営費",
+      "※振込手数料は対象外となります"
+    ],
+    "caution_point": "申請前には必ず岡崎ものづくり推進協議会事務局へ事前確認（事前相談）を行う必要があります。",
+    "cta_category": "card"
+  },
+  "a0WJ200000CDYW5MAP": {
+    "id": "a0WJ200000CDYW5MAP",
+    "official_title": "岡崎ものづくり支援補助金（知的財産権取得事業）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW5MAP",
+    "subsidy_max_limit": 300000,
+    "subsidy_rate": "補助対象経費の1/2以内（予算の範囲内であれば、補助限度額に達するまで何回でも申請可能）",
+    "target_area": "愛知県",
+    "industry": "製造業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-01-31T14:59Z",
+    "plain_title": "特許の取得費用が最大30万円まで戻る！岡崎市の製造業向け補助金",
+    "one_liner": "岡崎市内の製造業者が行う特許出願や審査請求の費用に対し、最大30万円（補助率1/2）が支給されます。",
+    "eligible_targets": [
+      "愛知県岡崎市内に本社または製造工場を6か月以上有する製造業の法人または個人事業主",
+      "市税を完納していること",
+      "新製品・新技術の開発や高付加価値化のための特許出願・審査請求を行う事業者"
+    ],
+    "eligible_expenses": [
+      "特許出願（PCT出願を含む）に係る手数料相当額",
+      "特許出願審査請求に係る手数料相当額",
+      "弁理士の報酬及び経費"
+    ],
+    "caution_point": "申請前には必ず岡崎ものづくり推進協議会事務局へ事前確認（事前相談）を行う必要があります。",
+    "cta_category": "card"
+  },
+  "a0WJ200000CDYW6MAP": {
+    "id": "a0WJ200000CDYW6MAP",
+    "official_title": "岡崎ものづくり支援補助金（プラットフォーム活用事業）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW6MAP",
+    "subsidy_max_limit": 500000,
+    "subsidy_rate": "補助対象経費の1/2以内（予算の範囲内であれば、補助限度額に達するまで何回でも申請可能）",
+    "target_area": "愛知県",
+    "industry": "製造業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-01-31T14:59Z",
+    "plain_title": "愛知県岡崎市の製造業向け：プラットフォーム活用で最大50万円補助",
+    "one_liner": "愛知県岡崎市内の製造業を対象に、新製品開発などのためのプラットフォーム利用料（登録費や運営費など）の2分の1（最大50万円）を補助します。",
+    "eligible_targets": [
+      "日本標準産業分類の大分類Eに分類される製造業の法人または個人事業主",
+      "岡崎市内に本社または製造工場を6か月以上引き続き有していること",
+      "市税を完納していること"
+    ],
+    "eligible_expenses": [
+      "プラットフォームサービスの登録費用",
+      "プラットフォームの運営機能費用",
+      "プラットフォームの伴走支援費用"
+    ],
+    "caution_point": "申請前には必ず岡崎ものづくり推進協議会事務局へ事前確認（事前相談）を行う必要があります。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDYW7MAP": {
+    "id": "a0WJ200000CDYW7MAP",
+    "official_title": "岡崎ものづくり支援補助金（新製品共創事業）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW7MAP",
+    "subsidy_max_limit": 300000,
+    "subsidy_rate": "補助対象経費の1/2以内（予算の範囲内であれば、補助限度額に達するまで何回でも申請可能）",
+    "target_area": "愛知県",
+    "industry": "製造業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-01-31T14:59Z",
+    "plain_title": "新製品開発の原材料費を最大30万円補助",
+    "one_liner": "愛知県岡崎市の製造業が市内外の事業者と共同で新製品の試作品を開発する場合、原材料費の2分の1（最大30万円）が補助されます。",
+    "eligible_targets": [
+      "日本標準産業分類の大分類Eに分類される製造業を営む法人または個人事業主",
+      "岡崎市内に本社機能または製造を行う工場を6か月以上引き続き有している事業者",
+      "市税を完納している事業者"
+    ],
+    "eligible_expenses": [
+      "新製品を開発するにあたってかかった試作品の原材料費用"
+    ],
+    "caution_point": "申請前には必ず岡崎ものづくり推進協議会事務局へ事前確認（事前相談）を行う必要があります。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDa6IMAT": {
+    "id": "a0WJ200000CDa6IMAT",
+    "official_title": "令和８年度介護休業取得応援奨励金",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDa6IMAT",
+    "subsidy_max_limit": 550000,
+    "subsidy_rate": "要確認",
+    "target_area": "東京都",
+    "industry": "漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+    "employees": "300名以下",
+    "acceptance_end_datetime": "2027-03-31T14:59Z",
+    "plain_title": "東京都の介護休業取得応援奨励金（最大55万円）",
+    "one_liner": "従業員が合計15日以上の介護休業を取得し職場復帰した都内中小企業に、最大55万円を支給します。",
+    "eligible_targets": [
+      "常時雇用する従業員数が300人以下の都内中小企業等または個人事業主",
+      "都内勤務の従業員を2名以上、かつ6か月以上継続雇用していること",
+      "従業員が合計15日以上の介護休業を取得し、原職復帰後3か月が経過していること"
+    ],
+    "eligible_expenses": [
+      "介護休業を取得した従業員の人件費・代替要員確保に関する費用",
+      "同僚への応援手当や表彰制度の整備費用",
+      "介護離職防止のための相談窓口設置や研修実施に関する費用"
+    ],
+    "caution_point": "予算を超えた場合は申請受付期間内でも受付が終了するため、条件を満たした場合は早めの申請が必要です。",
+    "cta_category": "accounting"
   }
 }
