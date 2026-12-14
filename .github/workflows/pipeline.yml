@@ -46,6 +46,13 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python src/notify_x_discord.py
 
+      - name: Notify X like candidates to Discord
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          LIKE_PICKER_COUNT: ${{ vars.LIKE_PICKER_COUNT }}
+        run: python src/x_like_picker.py --discord --fallback-to-discord
+
       - name: Commit and push updates
         run: |
           git config user.name "github-actions[bot]"
