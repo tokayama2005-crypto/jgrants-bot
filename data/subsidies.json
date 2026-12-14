@@ -1430,5 +1430,126 @@
     ],
     "caution_point": "申請にはgBizIDプライムアカウントの取得が必要です。",
     "cta_category": "accounting"
+  },
+  "a0WfQ000004HcxpUAC": {
+    "id": "a0WfQ000004HcxpUAC",
+    "official_title": "令和７年度補正グローバルサウス未来志向型共創等事業費補助金（大型実証 非ＡＳＥＡＮ加盟国：二次公募）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004HcxpUAC",
+    "subsidy_max_limit": 4000000000,
+    "subsidy_rate": "１／２以内、中小企業は２／３以内",
+    "target_area": "全国",
+    "industry": "建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 卸売業、小売業 / 金融業、保険業 / 学術研究、専門・技術サービス業 / 生活関連サービス業、娯楽業 / 医療、福祉",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-01-22T03:00Z",
+    "plain_title": "非ASEAN国のグローバルサウス展開を支援する大型実証事業補助金",
+    "one_liner": "非ASEANのグローバルサウス諸国で課題解決や新市場開拓を行う大型実証に、5億円超から最大40億円まで補助されます。",
+    "eligible_targets": [
+      "非ASEAN加盟国（南西アジア、中東、アフリカ等）で大型実証事業を行う企業・団体等",
+      "募集要領に記載されるすべての応募資格要件を満たす事業者",
+      "従業員数の制約はありません"
+    ],
+    "eligible_expenses": [
+      "グローバルサウス諸国における大型実証事業の実施に必要な費用",
+      "DXやGX分野などの課題解決に関する実証にかかる経費"
+    ],
+    "caution_point": "補助額の下限が5億円超と高額であり、対象国の判断に迷う場合は事前に事務局へ相談する必要があります。",
+    "cta_category": "card"
+  },
+  "a0WfQ000004XbmTUAS": {
+    "id": "a0WfQ000004XbmTUAS",
+    "official_title": "【二次公募】令和7年度補正グローバルサウス未来志向型共創等事業（大型実証　ASEAN加盟国）",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004XbmTUAS",
+    "subsidy_max_limit": 4000000000,
+    "subsidy_rate": "中小企業２／３、中小企業以外１／２",
+    "target_area": "全国",
+    "industry": "建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 卸売業、小売業 / 金融業、保険業 / 学術研究、専門・技術サービス業 / 生活関連サービス業、娯楽業 / 医療、福祉",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-01-22T03:00Z",
+    "plain_title": "ASEANでの大型実証事業に最大40億円補助",
+    "one_liner": "ASEAN加盟国で行うGX・DX・経済安全保障分野の実証事業に、最大40.0億円（補助率中小企業2/3）が使えます。",
+    "eligible_targets": [
+      "日本企業であること",
+      "ASEAN加盟国で実証事業を行うこと",
+      "GX、DX、経済安全保障のいずれかの対象分野に該当すること"
+    ],
+    "eligible_expenses": [
+      "ASEAN加盟国における技術・システム・制度などの有効性や経済性を確認するための実証にかかる経費",
+      "事業化に向けたスケール化を目指す実証にかかる経費"
+    ],
+    "caution_point": "研究開発支援及び設備取得を支援する事業ではありません。",
+    "cta_category": "it_tool"
+  },
+  "a0WfQ000004TGALUA4": {
+    "id": "a0WfQ000004TGALUA4",
+    "official_title": "R8年度第2回 インキュベーション施設支援機能強化事業助成金",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004TGALUA4",
+    "subsidy_max_limit": 10000000,
+    "subsidy_rate": "2/3 以内",
+    "target_area": "東京都",
+    "industry": "複合サービス事業 / サービス業（他に分類されないもの） / 公務（他に分類されるものを除く） / 分類不能の産業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+    "employees": "300名以下",
+    "acceptance_end_datetime": "2027-01-07T14:59Z",
+    "plain_title": "東京都のインキュベーション施設向け支援事業助成金",
+    "one_liner": "東京都内の登録施設運営事業者向けに、ハンズオン支援に関する経費の一部として最大1,000万円（補助率2/3以内）が使えます。",
+    "eligible_targets": [
+      "「INCU Tokyo」に登録済みのインキュベーション施設運営事業者",
+      "中小企業者、区市町村、一般社団法人・財団法人、NPO法人など",
+      "公社の「ハンズオン支援」を利用して支援策を実施する団体"
+    ],
+    "eligible_expenses": [
+      "公社のハンズオン支援を利用して実施する支援策に関する経費"
+    ],
+    "caution_point": "東京都が運営する『インキュベーション・コミュニティ「INCU Tokyo」』への登録および公社「ハンズオン支援」の利用が必須条件です。",
+    "cta_category": "accounting"
+  },
+  "a0WJ200000CDY6GMAX": {
+    "id": "a0WJ200000CDY6GMAX",
+    "official_title": "川越市中小企業者等物価高騰対策経営改善支援金",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDY6GMAX",
+    "subsidy_max_limit": 100000,
+    "subsidy_rate": "定額",
+    "target_area": "埼玉県",
+    "industry": "漁業 / 建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 農業、林業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-03-01T08:15Z",
+    "plain_title": "川越市の中小企業向け経営改善支援金（最大10万円）",
+    "one_liner": "経営革新計画や先端設備等導入計画の承認等を受けた市内の事業者へ、最大10万円が支給されます。",
+    "eligible_targets": [
+      "埼玉県から経営革新計画の新規承認を受けた市内の中小企業者等",
+      "川越市から先端設備等導入計画の新規認定を受けた市内の中小企業者等",
+      "市税を滞納しておらず、市内で引き続き事業を継続する意思があること"
+    ],
+    "eligible_expenses": [
+      "経営革新計画に基づく新事業活動にかかる経費",
+      "先端設備等導入計画に基づく新たな設備投資にかかる経費",
+      "経営改善や生産性向上を目的とした取り組みにかかる経費"
+    ],
+    "caution_point": "先端設備等導入計画の認定を受けるには、従業員に対する賃上げ方針の表明と計画への位置付けが必要です。",
+    "cta_category": "it_tool"
+  },
+  "a0WJ200000CDY9gMAH": {
+    "id": "a0WJ200000CDY9gMAH",
+    "official_title": "令和8年度省エネ型VOC排出削減設備導入促進事業",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDY9gMAH",
+    "subsidy_max_limit": 20000000,
+    "subsidy_rate": "補助対象経費の2/3（上限2,000万円/台）",
+    "target_area": "東京都",
+    "industry": "サービス業（他に分類されないもの） / 分類不能の産業",
+    "employees": "300名以下",
+    "acceptance_end_datetime": "2027-03-31T08:00Z",
+    "plain_title": "工場塗装や印刷業のVOC削減設備導入に最大2000万円補助",
+    "one_liner": "東京都内の対象業種におけるVOC対策設備や省エネ型空調・換気設備の導入費用の2/3（最大2,000万円）が使えます。",
+    "eligible_targets": [
+      "東京都内で工場内塗装・印刷・ドライクリーニングのいずれかの作業工程でVOCを取り扱う中小企業者等",
+      "従業員数300名以下",
+      "サービス業（他に分類されないもの）または分類不能の産業に該当する事業者"
+    ],
+    "eligible_expenses": [
+      "VOC（揮発性有機化合物）対策設備の導入費用",
+      "VOC削減装置付省エネ型空調・換気設備の導入費用",
+      "設備導入に要する費用の一部"
+    ],
+    "caution_point": "対象となる作業工程や業種、東京都内での実施などの要件をすべて満たしている必要があります。",
+    "cta_category": "it_tool"
   }
 }
