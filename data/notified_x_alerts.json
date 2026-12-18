@@ -59,6 +59,11 @@
       "alerted_at": "2026-12-18T10:29:52.259851+00:00",
       "remaining_days": 7,
       "url": "https://jgrants-bot.pages.dev/subsidies/a0WJ200000CDddaMAD.html"
+    },
+    "a0WJ200000CDXjxMAH": {
+      "alerted_at": "2026-12-18T22:19:00.571970+00:00",
+      "remaining_days": 6,
+      "url": "https://jgrants-bot.pages.dev/subsidies/a0WJ200000CDXjxMAH.html"
     }
   },
   "last_digest_at": "2026-12-11T07:14:47.833094+00:00"
