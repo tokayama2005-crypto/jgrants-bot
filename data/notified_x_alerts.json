@@ -74,7 +74,12 @@
       "alerted_at": "2026-12-19T10:18:54.554438+00:00",
       "remaining_days": 6,
       "url": "https://jgrants-bot.pages.dev/subsidies/a0WJ200000CDddWMAT.html"
+    },
+    "a0WJ200000CDddXMAT": {
+      "alerted_at": "2026-12-19T22:16:03.623497+00:00",
+      "remaining_days": 5,
+      "url": "https://jgrants-bot.pages.dev/subsidies/a0WJ200000CDddXMAT.html"
     }
   },
-  "last_digest_at": "2026-12-11T07:14:47.833094+00:00"
+  "last_digest_at": "2026-12-19T22:16:03.623497+00:00"
 }
