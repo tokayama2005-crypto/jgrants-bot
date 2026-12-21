@@ -2665,5 +2665,55 @@
     ],
     "caution_point": "交付決定日から最大1年間が助成対象期間となり、交付決定日は令和9年3月頃の予定です。",
     "cta_category": "it_tool"
+  },
+  "a0WfQ000004YQPBUA4": {
+    "id": "a0WfQ000004YQPBUA4",
+    "official_title": "旭川市 IT・デザイン関連企業 進出支援補助金",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004YQPBUA4",
+    "subsidy_max_limit": 0,
+    "subsidy_rate": "要確認",
+    "target_area": "北海道",
+    "industry": "情報通信業 / 学術研究、専門・技術サービス業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-03-31T08:00Z",
+    "plain_title": "旭川市IT・デザイン企業進出支援補助金",
+    "one_liner": "旭川市内に事業所を新しく開設するIT・デザイン関連企業を対象に、賃借料や通信回線使用料などを最長3年間補助します。",
+    "eligible_targets": [
+      "市外において1年以上の事業実績がある法人",
+      "市内に新たに事業所を開設し継続的に運営する事業者",
+      "市内の常用雇用者が2人以上いること"
+    ],
+    "eligible_expenses": [
+      "事業所及び月極駐車場の賃借料",
+      "通信回線使用料",
+      "市内データセンターが提供するストレージサービス等の利用料"
+    ],
+    "caution_point": "Jグランツでは申請を受け付けておらず、公式ホームページの確認や電子メール等での事前申請が必要です。",
+    "cta_category": "it_tool"
+  },
+  "a0WfQ000004YQ93UAG": {
+    "id": "a0WfQ000004YQ93UAG",
+    "official_title": "【北海道旭川市】旭川市工業等振興促進条例に基づく助成等",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004YQ93UAG",
+    "subsidy_max_limit": 0,
+    "subsidy_rate": "要確認",
+    "target_area": "北海道",
+    "industry": "製造業 / 情報通信業 / サービス業（他に分類されないもの） / 運輸業、郵便業 / 卸売業、小売業 / 学術研究、専門・技術サービス業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-09-30T08:00Z",
+    "plain_title": "旭川市で工場等を新設・増設する際の助成制度",
+    "one_liner": "旭川市内で工場等の新設や増設、土地取得、改修などを行う事業者に対し、最大2億6,000万円の助成金交付や課税免除を行います。",
+    "eligible_targets": [
+      "市内に工場、事業所、試験研究施設等を新設または増設する事業者",
+      "対象固定資産の取得価額合計が2,500万円以上であることなど要件を満たす事業者",
+      "市税の滞納がないこと"
+    ],
+    "eligible_expenses": [
+      "工場等の新設・増設に伴う土地の取得費",
+      "賃借した建物の改修費用",
+      "環境配慮型施設の整備費用"
+    ],
+    "caution_point": "Jグランツでは申請を受け付けておらず、指定申請や助成金交付申請にはそれぞれ期限が定められています。",
+    "cta_category": "it_tool"
   }
 }
