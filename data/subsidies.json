@@ -2789,5 +2789,78 @@
     ],
     "caution_point": "申請日までにSECURITY ACTIONの2段階目（★★二つ星）を宣言し、ホームページ等で確認できる状態にしておく必要があります。",
     "cta_category": "it_tool"
+  },
+  "a0WfQ000004IXpdUAG": {
+    "id": "a0WfQ000004IXpdUAG",
+    "official_title": "2027年度「研究開発型スタートアップの起業・経営人材確保等支援事業/ ディープテック分野での人材発掘・起業家育成事業（NEP）/ 躍進コース500・3000」の公募",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004IXpdUAG",
+    "subsidy_max_limit": 0,
+    "subsidy_rate": "要確認",
+    "target_area": "全国",
+    "industry": "学術研究、専門・技術サービス業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-01-26T03:00Z",
+    "plain_title": "ディープテック分野の起業・経営人材育成事業",
+    "one_liner": "ディープテック分野で研究開発や実証事業を行うスタートアップ等の起業・人材確保を支援します。",
+    "eligible_targets": [
+      "学術研究、専門・技術サービス業を営む方",
+      "研究開発型スタートアップの起業・経営人材確保等を目指す方",
+      "従業員数の制約はありません"
+    ],
+    "eligible_expenses": [
+      "研究開発にかかる費用",
+      "実証事業にかかる費用",
+      "起業・経営人材確保等にかかる費用"
+    ],
+    "caution_point": "補助上限額や補助率などの詳細な条件は、NEDOの公式ホームページを確認してください。",
+    "cta_category": "it_tool"
+  },
+  "a0WfQ000004OAWzUAO": {
+    "id": "a0WfQ000004OAWzUAO",
+    "official_title": "2027年度「研究開発型スタートアップの起業・経営人材確保等支援事業/ ディープテック分野での人材発掘・起業家育成事業（NEP）/ 躍進コース カーブアウト」の公募",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004OAWzUAO",
+    "subsidy_max_limit": 0,
+    "subsidy_rate": "要確認",
+    "target_area": "全国",
+    "industry": "学術研究、専門・技術サービス業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-01-26T03:00Z",
+    "plain_title": "ディープテック分野での起業やカーブアウトを支援するNEDOの公募事業",
+    "one_liner": "ディープテック分野での起業やカーブアウトを目指す研究開発型スタートアップ等に向けた支援事業の公募です。",
+    "eligible_targets": [
+      "学術研究、専門・技術サービス業の事業者",
+      "従業員数の制約はなし",
+      "全国の事業者"
+    ],
+    "eligible_expenses": [
+      "研究開発・実証事業に関する経費"
+    ],
+    "caution_point": "補助上限額や補助率などの詳細な条件は公式要領の確認が必要です。",
+    "cta_category": "it_tool"
+  },
+  "a0WfQ000004OExBUAW": {
+    "id": "a0WfQ000004OExBUAW",
+    "official_title": "2027年度「研究開発型スタートアップの起業・経営人材確保等支援事業/ ディープテック分野での人材発掘・起業家育成事業（NEP）/ 躍進コース GX」の公募",
+    "official_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004OExBUAW",
+    "subsidy_max_limit": 0,
+    "subsidy_rate": "要確認",
+    "target_area": "全国",
+    "industry": "学術研究、専門・技術サービス業",
+    "employees": "従業員数の制約なし",
+    "acceptance_end_datetime": "2027-01-26T03:00Z",
+    "plain_title": "ディープテック分野の起業・経営人材確保支援（GX）",
+    "one_liner": "研究開発や実証事業を行いたい学術研究、専門・技術サービス業などの事業者を対象に、NEDOが公募を実施しています。",
+    "eligible_targets": [
+      "学術研究、専門・技術サービス業の事業者",
+      "研究開発型スタートアップの起業や経営人材確保等を目指す方",
+      "従業員数の制約はありません（全国が対象）"
+    ],
+    "eligible_expenses": [
+      "研究開発にかかる経費",
+      "実証事業にかかる経費",
+      "その他公式要領に定める対象経費"
+    ],
+    "caution_point": "補助上限額や補助率、具体的な対象経費などの詳細は必ず公式ホームページの要領をご確認ください。",
+    "cta_category": "it_tool"
   }
 }
